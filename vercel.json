@@ -1,0 +1,40 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.japan-knife-makers.com"
+        }
+      ],
+      "destination": "https://japan-knife-makers.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/white-steel-vs-blue-steel.html",
+      "destination": "/blog/white-steel-vs-blue-steel.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/white-steel-vs-white-steel.html",
+      "destination": "/blog/white-steel-vs-blue-steel.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/white-steel-vs-white-steel-blue-steel.html",
+      "destination": "/blog/white-steel-vs-blue-steel.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug([a-z0-9-]+)",
+      "destination": "/blog/:slug.html",
+      "permanent": true
+    },
+    {
+      "source": "/items/:slug([a-z0-9-]+)",
+      "destination": "/items/:slug.html",
+      "permanent": true
+    }
+  ]
+}

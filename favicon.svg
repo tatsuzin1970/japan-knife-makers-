@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Background -->
+  <rect width="32" height="32" rx="6" fill="#1a2240"/>
+  <!-- Blade (silver) - thin wedge from base to tip -->
+  <path d="M11 25 L29 8 L29 6 L27 6 L9 24 Z" fill="#C8D4E4"/>
+  <!-- Bolster -->
+  <rect x="8.5" y="21" width="3" height="7" rx="1" fill="#8A96AA"/>
+  <!-- Handle (wood) -->
+  <rect x="2" y="22" width="8" height="6" rx="2" fill="#7B5520"/>
+</svg>
