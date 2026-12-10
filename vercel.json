@@ -12,6 +12,17 @@
       "permanent": true
     },
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "japan-knife-makers.vercel.app"
+        }
+      ],
+      "destination": "https://japan-knife-makers.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/white-steel-vs-blue-steel.html",
       "destination": "/blog/white-steel-vs-blue-steel.html",
       "permanent": true
