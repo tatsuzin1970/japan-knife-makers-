@@ -481,15 +481,15 @@
   },
   {
     "id": 21,
-    "nameJa": "ツバメ・三条 (藤次郎)",
+    "nameJa": "藤次郎",
     "nameEn": "Tojiro",
     "type": "brand",
     "forge": "Fujitora / Tojiro",
     "region": "Sanjo",
     "prefecture": "Niigata",
-    "city": "Sanjo City",
+    "city": "Tsubame City",
     "masterSmith": null,
-    "foundedYear": 1955,
+    "foundedYear": 1953,
     "specialtyTypes": ["Gyuto", "Santoku", "Nakiri", "Petty", "Yanagiba"],
     "steelTypes": ["VG-10", "Shirogami", "DP Cobalt", "Stainless"],
     "handleStyle": "Both",
@@ -499,9 +499,10 @@
     "canVisit": false,
     "workshopExperience": false,
     "rating": 4,
-    "description": "Founded 1955 in Sanjo. The best bang-for-buck Japanese knife brand. VG-10 DP series offers professional-level performance at entry prices. Widely praised by chefs.",
+    "description": "Founded 1953 in Tsubame, Niigata. The best bang-for-buck Japanese knife brand. VG-10 DP series offers professional-level performance at entry prices. Widely praised by chefs.",
     "url": "https://tojiro.net/en/",
-    "tags": ["sanjo", "vg-10", "best-value", "beginner-friendly", "gyuto", "budget", "professional"]
+    "tags": ["sanjo", "vg-10", "best-value", "beginner-friendly", "gyuto", "budget", "professional"],
+    "customPage": true
   },
   {
     "id": 22,
