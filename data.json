@@ -718,5 +718,51 @@
     "description": "Echizen brand since 1952. Known for exotic steel choices (HAP40, SRS-15) and beautiful Damascus patterns. HAP40 series is particularly prized for extreme hardness.",
     "url": "https://www.ryusen-japan.com/",
     "tags": ["echizen", "hap40", "damascus", "high-performance-steel", "gyuto", "collector"]
+  },
+  {
+    "id": 31,
+    "nameJa": "正本総本店",
+    "nameEn": "Masamoto Sohonten",
+    "type": "brand",
+    "forge": "Masamoto Sohonten",
+    "region": "Tokyo",
+    "prefecture": "Tokyo",
+    "city": "Sumida City",
+    "masterSmith": null,
+    "foundedYear": 1866,
+    "specialtyTypes": [
+      "Yanagiba",
+      "Deba",
+      "Usuba",
+      "Gyuto",
+      "Sujihiki",
+      "Petty"
+    ],
+    "steelTypes": [
+      "Shirogami #2",
+      "Aogami #2",
+      "Hyper Molybdenum Vanadium",
+      "Swedish Steel"
+    ],
+    "handleStyle": "Both",
+    "priceRange": "high",
+    "priceMin": 160,
+    "priceMax": 800,
+    "canVisit": true,
+    "workshopExperience": false,
+    "rating": 5,
+    "description": "Tokyo maker founded in 1866, known for white-steel yanagiba and deba used by sushi chefs. A separate company from Tsukiji Masamoto.",
+    "url": "https://www.masamoto-sohonten.co.jp/en/products/",
+    "tags": [
+      "tokyo",
+      "white-steel",
+      "blue-steel",
+      "carbon-steel",
+      "stainless",
+      "sushi-chef",
+      "single-bevel",
+      "honyaki"
+    ],
+    "customPage": true
   }
 ]

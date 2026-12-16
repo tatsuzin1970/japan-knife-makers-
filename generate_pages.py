@@ -777,6 +777,9 @@ def main():
     for maker in makers:
         slug = slugify(maker['nameEn'])
         slug_map[maker['id']] = slug
+        if maker.get('customPage'):  # 手作りのページは上書きしない
+            print(f"SKIP (custom page): {slug}")
+            continue
         html = build_page(maker, makers, slug)
         path = os.path.join('items', f'{slug}.html')
         with open(path, 'w', encoding='utf-8') as f:

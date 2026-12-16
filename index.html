@@ -362,7 +362,7 @@
   <h1>Japan <em>Knife Makers</em> Database</h1>
   <p class="tagline">The most comprehensive English guide to Japanese knife blacksmiths, forges, and regional traditions — searchable by region, steel, and specialty.</p>
   <div class="stats">
-    <span><strong id="stat-makers">30</strong>Makers & Brands</span>
+    <span><strong id="stat-makers">31</strong>Makers & Brands</span>
     <span><strong>7</strong>Regions</span>
     <span><strong>1,600+</strong>Years of Tradition</span>
   </div>
@@ -379,6 +379,7 @@
     <button class="region-chip" data-region="Tosa">Tosa — Kochi</button>
     <button class="region-chip" data-region="Sanjo">Sanjo — Niigata</button>
     <button class="region-chip" data-region="Miki">Miki — Hyogo</button>
+    <button class="region-chip" data-region="Tokyo">Tokyo</button>
   </div>
 </div>
 
@@ -400,6 +401,7 @@
           <option value="Tosa">Tosa</option>
           <option value="Sanjo">Sanjo</option>
           <option value="Miki">Miki</option>
+          <option value="Tokyo">Tokyo</option>
         </select>
       </div>
       <div class="filter-group">
@@ -542,7 +544,7 @@ const SLUGS = {
   17:'ichimonji-mitsuhide',18:'mac-knife',19:'miyabi',20:'kai-group',
   21:'tojiro',22:'tamahagane',23:'nigara-hamono',24:'hokiyama',
   25:'hatsukokoro',26:'harukaze',27:'tsunehisa',28:'chikamasa',
-  29:'misono',30:'ryusen'
+  29:'misono',30:'ryusen',31:'masamoto-sohonten'
 };
 
 // ── Load data ──
@@ -590,7 +592,7 @@ function render(data) {
     const priceLabel = priceMap[m.priceRange] || '';
 
     const topTags = (m.tags || [])
-      .filter(t => !['sakai','echizen','seki','tosa','sanjo','miki','gyuto','yanagiba','deba','santoku','nakiri'].includes(t))
+      .filter(t => !['sakai','echizen','seki','tosa','sanjo','miki','tokyo','gyuto','yanagiba','deba','santoku','nakiri'].includes(t))
       .slice(0,4)
       .map(t => `<span class="tag">${t.replace(/-/g,' ')}</span>`).join('');
 
