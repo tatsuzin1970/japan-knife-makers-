@@ -718,6 +718,92 @@ def build_page(maker, all_makers, slug):
 </body>
 </html>'''
 
+# ── トップページ用の静的カード（JavaScriptなしでも一覧が読めるように） ──
+# index.html の JS render() と同じマークアップを出力する。JSが動く環境では
+# data.json から再描画され、検索・絞り込みが従来どおり機能する。
+INDEX_PRICE_LABEL = {'budget': 'under $100', 'mid': '$100–$300',
+                     'high': '$300–$600', 'premium': '$600+'}
+INDEX_EXCLUDED_TAGS = {'sakai', 'echizen', 'seki', 'tosa', 'sanjo', 'tsubame-sanjo',
+                       'hirosaki', 'aomori', 'osaka', 'hyogo', 'miki', 'tokyo',
+                       'multi-region', 'gyuto', 'yanagiba', 'deba', 'santoku', 'nakiri'}
+
+def _esc(s):
+    return str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+def build_index_cards(makers):
+    cards = []
+    for m in makers:
+        slug = m.get('slug') or slugify(m['nameEn'])
+        stars = ''.join(
+            f'<span class="star{"" if i < m["rating"] else " empty"}">★</span>'
+            for i in range(5))
+        spec = ''.join(f'<span class="pill">{_esc(s)}</span>' for s in m['specialtyTypes'][:4])
+        steel = ''.join(f'<span class="pill steel">{_esc(s)}</span>' for s in m['steelTypes'][:3])
+        price_label = INDEX_PRICE_LABEL.get(m['priceRange'], '')
+        tlist = [t for t in m.get('tags', []) if t not in INDEX_EXCLUDED_TAGS][:4]
+        toptags = ''.join(f'<span class="tag">{_esc(t.replace("-", " "))}</span>' for t in tlist)
+        if m.get('workshopExperience'):
+            visit = '<span class="visit-badge">\U0001f528 Workshop Experience</span>'
+        elif m.get('canVisit'):
+            visit = '<span class="visit-badge">\U0001f4cd Visitable</span>'
+        else:
+            visit = ''
+        type_badge = 'Blacksmith' if m['type'] == 'individual' else 'Brand'
+        est = (f'<span class="type-badge" style="background:#FFF0F0;color:#8C2020">Est. {m["foundedYear"]}</span>'
+               if m.get('foundedYear') else '')
+        tags_block = f'<div class="card-tags">{toptags}</div>' if toptags else ''
+        cards.append(f'''    <div class="card" data-id="{m['id']}">
+      <div class="card-header">
+        <div class="card-title">
+          <h2>{_esc(m['nameEn'])}</h2>
+          <div class="name-ja">{_esc(m['nameJa'])} · {_esc(m['forge'])}</div>
+        </div>
+        <div class="rating">{stars}</div>
+      </div>
+      <div>
+        <span class="region-badge">{_esc(m['region'])} · {_esc(m['prefecture'])}</span>
+        <span class="type-badge">{type_badge}</span>
+        {est}
+      </div>
+      <div class="card-meta">
+        <div class="meta-row">
+          <span class="meta-label">Specialty</span>
+          <div class="pill-list">{spec}</div>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Steel</span>
+          <div class="pill-list">{steel}</div>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Handle</span>
+          <span class="meta-val">{_esc(m['handleStyle'])}</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Price</span>
+          <span class="price-range"><strong>{price_label}</strong> (${m['priceMin']}–${m['priceMax']})</span>
+        </div>
+      </div>
+      <p class="description">{_esc(m['description'])}</p>
+      {tags_block}
+      <div class="card-footer">
+        <div>{visit}</div>
+        <a class="btn-detail" href="items/{slug}.html">View Details →</a>
+      </div>
+    </div>''')
+    return '\n'.join(cards)
+
+def write_index_cards(makers, path='index.html'):
+    with open(path, encoding='utf-8') as f:
+        html = f.read()
+    start, end = '<!-- CARDS:START', '<!-- CARDS:END'
+    i = html.index(start); i = html.index('-->', i) + 3
+    j = html.index(end)
+    cards = '\n' + build_index_cards(makers) + '\n    '
+    html = html[:i] + cards + html[j:]
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(html)
+    print(f"OK: {path} (static cards injected)")
+
 # ── メイン処理 ──
 def main():
     with open('data.json', encoding='utf-8') as f:
@@ -737,6 +823,8 @@ def main():
         with open(path, 'w', encoding='utf-8') as f:
             f.write(html)
         print(f"OK: {path}")
+
+    write_index_cards(makers)
 
     print(f"\nDone: {len(makers)} HTML files generated in items/")
     print("\n--- slug map ---")
