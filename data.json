@@ -57,7 +57,7 @@
     "prefecture": "Fukui",
     "city": "Echizen City",
     "masterSmith": "Hideo Kitaoka",
-    "foundedYear": 1950,
+    "foundedYear": null,
     "specialtyTypes": ["Yanagiba", "Deba", "Usuba", "Kiritsuke"],
     "steelTypes": ["Shirogami #1", "Shirogami #2", "Aogami #1"],
     "handleStyle": "Wa",

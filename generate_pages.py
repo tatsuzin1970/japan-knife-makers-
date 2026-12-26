@@ -419,93 +419,23 @@ RETAILER_LINKS = {
     ],
 }
 
-# ── 拡張コンテンツ生成 ──
+# ── About本文：各社固有の説明のみ（定型段落は廃止。詳細はBiographyセクションへ） ──
 def generate_rich_content(maker):
-    name = maker['nameEn']
-    region = maker['region']
-    prefecture = maker['prefecture']
-    maker_type_word = 'blacksmith' if maker['type'] == 'individual' else 'knife brand'
-    desc = maker['description']
-    specialties = maker['specialtyTypes']
-    steels = maker['steelTypes']
-    price_min = maker['priceMin']
-    price_max = maker['priceMax']
-    handle = maker['handleStyle']
-    price_range = maker['priceRange']
-    forge = maker['forge']
+    return f'<p class="description-text">{maker["description"]}</p>'
 
-    # パラグラフ1: 概要
-    is_individual = maker['type'] == 'individual'
-    founded_year = maker.get('foundedYear')
 
-    if region == 'Multi-region':
-        location_sentence = (f"{name} is a brand that works with specialist smiths across several of Japan's "
-                             f"knife-making regions rather than forging in a single location.")
-    else:
-        location_sentence = (f"{name} operates out of {region}, {prefecture} Prefecture — "
-                             f"one of Japan's most respected knife-making regions.")
-
-    role_sentence = ((f"As an independent master blacksmith, " if is_individual
-                      else f"As an established {maker_type_word}, ")
-                     + f"{name} represents the high standards of craftsmanship that have made Japanese "
-                       f"knives sought after by professional chefs and collectors worldwide.")
-
-    # 鍛冶場を持つ職人のみ「forge」に言及し、ブランドには創業年がある場合だけ沿革を記す
-    if is_individual:
-        forge_sentence = (f" The forge, known as {forge}, "
-                          + (f"has been producing blades since {founded_year}."
-                             if founded_year else "produces its blades by hand."))
-    elif founded_year:
-        forge_sentence = f" The {maker_type_word} has been operating since {founded_year}."
-    else:
-        forge_sentence = ""
-
-    para1 = (f'<p class="description-text">{desc}</p>\n'
-             f'    <p class="description-text">{location_sentence} {role_sentence}{forge_sentence}</p>')
-
-    # パラグラフ2: 専門分野
-    if len(specialties) > 1:
-        spec_list = ', '.join([f'{s} ({KNIFE_TYPE_DESC.get(s, "a Japanese knife style")})' for s in specialties[:2]])
-        other_specs = ', '.join(specialties[2:]) if len(specialties) > 2 else ''
-        para2 = f"""<p class="description-text">The primary knife specialties at {name} include {spec_list}{(', as well as ' + other_specs) if other_specs else ''}.
-        {'Japanese knife shapes carry centuries of culinary heritage, each designed for specific cutting tasks.' if maker['type'] == 'individual' else 'Each knife style is carefully engineered for its intended purpose, reflecting the depth of Japanese culinary tradition.'}
-        {'Single-bevel knives like the Yanagiba and Deba are used exclusively by professional Japanese chefs and require mastery to use effectively.' if any(s in specialties for s in ['Yanagiba', 'Deba', 'Usuba']) else 'Double-bevel knives like the Gyuto and Santoku are accessible to both professional chefs and serious home cooks.'}
-        </p>"""
-    else:
-        para2 = f"""<p class="description-text">The signature knife at {name} is the {specialties[0]} ({KNIFE_TYPE_DESC.get(specialties[0], 'a prized Japanese blade style')}).
-        This specialization allows the smith to perfect every aspect of this particular knife style, from geometry to heat treatment to final polish.</p>"""
-
-    # パラグラフ3: 鋼材
-    primary_steel = steels[0]
-    steel_explanation = STEEL_DESC.get(primary_steel, f'{primary_steel} is a high-quality steel chosen for its excellent performance characteristics.')
-    para3 = f"""<p class="description-text">{name} works primarily with {primary_steel}. {steel_explanation}
-    {f'Additional steel options include {", ".join(steels[1:])},' if len(steels) > 1 else ''}
-    {'giving buyers the option to choose based on their maintenance preferences and intended use.' if len(steels) > 1 else ''}
-    The choice of steel reflects the maker's philosophy: {'favoring high-performance carbon steels that reward proper care with outstanding cutting ability' if any('gami' in s.lower() or 'shirogami' in s.lower() for s in steels) else 'prioritizing modern stainless and powder steel technology for durability and low maintenance'}.</p>"""
-
-    # パラグラフ4: ハンドルと価格
-    handle_text = {
-        'Wa': 'Traditional Japanese (Wa) handles are used exclusively — octagonal or D-shaped wooden handles that are lightweight, replaceable, and deeply rooted in Japanese culinary culture.',
-        'Western': 'Western-style handles are used, offering a familiar grip for chefs transitioning from European knives. These full-tang handles provide balance and durability for heavy professional use.',
-        'Both': 'Both traditional Japanese (Wa) and Western handle options are available, allowing buyers to choose based on their preference and cooking style.',
-    }.get(handle, f'{handle} handles are used.')
-
-    price_text = {
-        'budget': f'Priced between ${price_min} and ${price_max}, these knives represent outstanding value — an accessible entry point into authentic Japanese blade-making without compromise on quality.',
-        'mid': f'Priced in the ${price_min}–${price_max} range, these knives sit in the sweet spot of the market: genuinely professional-grade performance at a price that serious home cooks and working chefs can justify.',
-        'high': f'Priced between ${price_min} and ${price_max}, these are premium-tier knives intended for serious collectors and professional chefs who demand the best.',
-        'premium': f'Priced from ${price_min} to ${price_max}, these are elite, collectible-grade knives produced in limited quantities for the most discerning buyers.',
-    }.get(price_range, f'Priced at ${price_min}–${price_max}.')
-
-    para4 = f"""<p class="description-text">{handle_text} {price_text}</p>"""
-
-    # パラグラフ5: 購入ガイド
-    para5 = f"""<p class="description-text">For anyone looking to invest in a genuine Japanese knife{'' if region == 'Multi-region' else f' from {region}'}, {name} is {'an essential name to consider' if maker['rating'] >= 4 else 'a reliable choice'}.
-    {'These knives are especially well-suited to professional chefs, dedicated home cooks, and knife collectors who understand the value of traditional Japanese craftsmanship.' if price_range in ['high', 'premium'] else 'These knives offer an excellent starting point for anyone wanting to experience real Japanese blade-making tradition at an accessible price point.'}
-    {'Carbon steel knives require drying after use and occasional light oiling to prevent rust — a simple routine that rewards the owner with exceptional performance.' if any('gami' in s.lower() or 'shirogami' in s.lower() for s in steels) else 'Stainless and semi-stainless blades are low-maintenance and ideal for busy kitchens or those new to Japanese knives.'}
-    </p>"""
-
-    return para1 + '\n    ' + para2 + '\n    ' + para3 + '\n    ' + para4 + '\n    ' + para5
+# ── 鋼材ガイドの関連ブログリンク（各ページで一般説明を繰り返さない） ──
+def steel_guide_links(steels):
+    links = []
+    if any(s in ('Aogami Super', 'R2/SG2', 'SG2') for s in steels):
+        links.append(('../blog/aogami-super-vs-sg2.html', 'Aogami Super vs R2/SG2'))
+    if any(('Shirogami' in s) or ('Aogami' in s) for s in steels):
+        links.append(('../blog/white-steel-vs-blue-steel.html', 'White Steel vs Blue Steel'))
+    if not links:
+        return ''
+    anchors = ' and '.join(f'<a href="{u}">{t}</a>' for u, t in links)
+    return (f'<p class="steel-guide-link" style="font-size:.88rem;color:var(--muted);margin-top:14px">'
+            f'New to these steels? See our guide{"s" if len(links) > 1 else ""}: {anchors}.</p>')
 
 # ── 個別ページHTMLテンプレート ──
 def build_page(maker, all_makers, slug):
@@ -593,11 +523,8 @@ def build_page(maker, all_makers, slug):
     else:
         retailer_section = ''
 
-    # 鋼材ガイドセクション
-    steel_guide_items = ''
-    for steel in maker['steelTypes']:
-        if steel in STEEL_DESC:
-            steel_guide_items += f'<div class="steel-guide-item"><strong>{steel}</strong><p>{STEEL_DESC[steel][:200]}...</p></div>'
+    # 鋼材ガイド：一般説明は載せず、関連ブログへのリンクのみ
+    steel_links_html = steel_guide_links(maker['steelTypes'])
 
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -757,8 +684,8 @@ def build_page(maker, all_makers, slug):
 
   <div class="section">
     <h2>Steel Types Used</h2>
-    <div class="pill-list" style="margin-bottom:16px">{steel_pills}</div>
-    {f'<div class="steel-guide">{steel_guide_items}</div>' if steel_guide_items else ''}
+    <div class="pill-list">{steel_pills}</div>
+    {steel_links_html}
   </div>
 
   <div class="section">
