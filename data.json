@@ -18,10 +18,9 @@
     "priceMax": 800,
     "canVisit": false,
     "workshopExperience": false,
-    "rating": 5,
     "description": "Echizen smith who became independent in 2014 and was certified a Traditional Craftsman (Dento Kogeishi) in 2019. Known for distinctive hammered finishes.",
     "url": "https://kurosaki-knife.com/",
-    "tags": ["traditional-craftsman", "echizen", "aogami-super", "gyuto", "award-winning", "takefu-village"]
+    "tags": ["traditional-craftsman", "echizen", "aogami-super", "gyuto", "takefu-village"]
   },
   {
     "id": 2,
@@ -42,7 +41,6 @@
     "priceMax": 500,
     "canVisit": true,
     "workshopExperience": false,
-    "rating": 5,
     "description": "Son of Hiroshi Kato. Took over in 2017 and continues his father's Damascus tradition at Takefu Knife Village. Known for laser-thin grinds.",
     "url": "https://en.takefu-knifevillage.jp/",
     "tags": ["echizen", "damascus", "takefu-village", "gyuto", "laser-grind", "carbon-steel"]
@@ -66,7 +64,6 @@
     "priceMax": 900,
     "canVisit": true,
     "workshopExperience": false,
-    "rating": 5,
     "description": "Takefu Village smith specializing in traditional single-bevel Japanese knives.",
     "url": "https://knifewear.com/en-us/collections/hideo-kitaoka",
     "tags": ["echizen", "single-bevel", "yanagiba", "deba", "white-steel", "traditional", "takefu-village"]
@@ -90,7 +87,6 @@
     "priceMax": 600,
     "canVisit": true,
     "workshopExperience": false,
-    "rating": 5,
     "description": "Third-generation smith of Saji Hamono (founded 1916) and an early member of Takefu Knife Village. Known for colorful Damascus patterns using rainbow heat treatment.",
     "url": "https://japanesechefsknife.com/collections/takeshi-saji",
     "tags": ["echizen", "damascus", "takefu-village", "third-generation", "gyuto", "colorful-damascus"]
@@ -114,7 +110,6 @@
     "priceMax": 450,
     "canVisit": true,
     "workshopExperience": false,
-    "rating": 4,
     "description": "An Echizen workshop dating to 1873 and an early member of Takefu Knife Village. Known for copper-clad Damascus (tsuchime) finish and robust carbon steel blades at accessible prices. Katsushige Anryu has since retired, with his nephew Takumi Ikeda continuing the work.",
     "url": "https://knifewear.com/en-us/blogs/articles/blacksmith-profile-katsushige-anryu",
     "tags": ["echizen", "copper-clad", "takefu-village", "heritage-forge", "carbon-steel", "tsuchime"]
@@ -139,7 +134,6 @@
     "priceMax": 400,
     "canVisit": false,
     "workshopExperience": false,
-    "rating": 5,
     "description": "Family-run Echizen workshop founded in 1945 by Isamu Takamura (1910-born) and now led by the third generation, Koichi Takamura (Terukazu). Known for laser-thin grinds and HSPS steel.",
     "url": "https://takamuraknife.com/",
     "tags": ["echizen", "laser-grind", "r2-sg2", "professional-chef", "thin-blade"]
@@ -163,7 +157,6 @@
     "priceMax": 500,
     "canVisit": false,
     "workshopExperience": false,
-    "rating": 4,
     "description": "Apprenticed under the late Masami Azai. Iron-clad carbon steel specialty.",
     "url": "https://knifewear.com/en-us/collections/nao-yamamoto",
     "tags": ["echizen", "aogami-super", "iron-clad", "gyuto", "next-generation"]
@@ -187,10 +180,9 @@
     "priceMax": 400,
     "canVisit": false,
     "workshopExperience": false,
-    "rating": 4,
     "description": "Retailers describe Shungo Ogata differently - some as a sharpener and finisher, others as a bladesmith who trained for seven years under Shiro Kamo. Produces knives with clean fit and finish.",
     "url": "https://us.seisukeknife.com/collections/shungo-ogata",
-    "tags": ["echizen", "r2-sg2", "gyuto", "collector-favorite", "modern-style"]
+    "tags": ["echizen", "r2-sg2", "gyuto", "modern-style"]
   },
   {
     "id": 9,
@@ -211,10 +203,9 @@
     "priceMax": 500,
     "canVisit": false,
     "workshopExperience": false,
-    "rating": 4,
     "description": "Primarily a sharpener and finisher, and the older brother of Yu Kurosaki. He works at Yoshimi Kato's Echizen workshop. Not to be confused with his brother's Kurosaki Hamono forge.",
     "url": "https://knifewear.com/en-us/collections/makoto-kurosaki",
-    "tags": ["echizen", "sharpener", "aogami-super", "gyuto", "collector-favorite"]
+    "tags": ["echizen", "sharpener", "aogami-super", "gyuto"]
   },
   {
     "id": 10,
@@ -235,7 +226,6 @@
     "priceMax": 500,
     "canVisit": false,
     "workshopExperience": false,
-    "rating": 4,
     "description": "Major Sakai brand working with smiths Itsuo Doi and Kenji Togashi and the Yamatsuka sharpening family. Wide range from entry-level to professional.",
     "url": "https://www.hocho-knife.com/sakai-takayuki/",
     "tags": ["sakai", "traditional", "professional", "yanagiba", "deba", "blue-steel", "wide-range"]
@@ -259,10 +249,9 @@
     "priceMax": 1500,
     "canVisit": false,
     "workshopExperience": false,
-    "rating": 5,
     "description": "Son of Keijiro Doi. Carries on the family tradition of forging at lower temperatures.",
     "url": "https://knifewear.com/en-us/collections/itsuo-doi",
-    "tags": ["sakai", "legendary", "blue-steel", "yanagiba", "premium", "professional-chef"]
+    "tags": ["sakai", "blue-steel", "yanagiba", "premium", "professional-chef"]
   },
   {
     "id": 12,
@@ -283,10 +272,9 @@
     "priceMax": 900,
     "canVisit": false,
     "workshopExperience": false,
-    "rating": 5,
     "description": "Fifth-generation smith of Sasuke, a Sakai forge founded in 1867. Produces both knives and scissors.",
     "url": "http://sasuke-smith.com/English_version/e-about-sasuke.html",
-    "tags": ["sakai", "fifth-generation", "ultra-rare", "yanagiba", "blue-steel", "heritage"]
+    "tags": ["sakai", "fifth-generation", "yanagiba", "blue-steel", "heritage"]
   },
   {
     "id": 13,
@@ -307,7 +295,6 @@
     "priceMax": 800,
     "canVisit": false,
     "workshopExperience": false,
-    "rating": 5,
     "description": "Trained under Kenichi Shiraki. Known for heat treatment consistency.",
     "url": "https://knifewear.com/en-us/collections/satoshi-nakagawa",
     "tags": ["sakai", "yanagiba", "deba", "blue-steel", "professional"]
@@ -331,7 +318,6 @@
     "priceMax": 600,
     "canVisit": false,
     "workshopExperience": false,
-    "rating": 4,
     "description": "Sakai brand made by Kawamura Hamono Co. (founded 1926, per retailer information), producing both traditional Japanese and Western-style knives.",
     "url": "https://www.kikumori.co.jp/",
     "tags": ["sakai", "traditional", "blue-steel", "gyuto", "yanagiba", "professional"]
@@ -355,10 +341,9 @@
     "priceMax": 700,
     "canVisit": false,
     "workshopExperience": false,
-    "rating": 5,
-    "description": "Boutique Sakai brand launched in 2006 by Kaneshige Hamono (founded 1932). Laser-thin grinds and proprietary stainless steel (HD2/GS+). Long wait lists.",
+    "description": "Boutique Sakai brand launched in 2006 by Kaneshige Hamono (founded 1932). Laser-thin grinds and proprietary stainless steel (HD2/GS+).",
     "url": "https://konosukeknives.com/",
-    "tags": ["sakai", "laser-grind", "cult-favorite", "stainless", "gyuto", "high-end", "waitlist"]
+    "tags": ["sakai", "laser-grind", "stainless", "gyuto", "high-end"]
   },
   {
     "id": 16,
@@ -379,7 +364,6 @@
     "priceMax": 400,
     "canVisit": true,
     "workshopExperience": true,
-    "rating": 4,
     "description": "Established in 1901. An accessible entry point to authentic Sakai knives. Offers store visits and knife-sharpening experiences in Sakai.",
     "url": "https://jikkocutlery.com/",
     "tags": ["sakai", "established", "vg-10", "beginner-friendly", "shop-visit", "experience"]
@@ -403,7 +387,6 @@
     "priceMax": 600,
     "canVisit": true,
     "workshopExperience": false,
-    "rating": 4,
     "description": "Osaka-based retailer and producer of Sakai knives, run by Ichimonji Kitchenware Co. (founded 1953). Its shop sits on Osaka's Sennichimae Doguyasuji. Wide product range from professional single-bevel to everyday stainless options.",
     "url": "https://global.ichimonji.co.jp/",
     "tags": ["sakai", "yanagiba", "deba", "blue-steel", "professional", "english-site", "shop-visit"]
@@ -427,10 +410,9 @@
     "priceMax": 250,
     "canVisit": false,
     "workshopExperience": false,
-    "rating": 4,
     "description": "Knives manufactured in Seki; the company is headquartered in Osaka (founding dated to 1964 or 1965 depending on the source). Known for thin, light blades at accessible prices.",
     "url": "https://macknife.com/",
-    "tags": ["seki", "stainless", "beginner-friendly", "western-handle", "popular-usa", "gyuto"]
+    "tags": ["seki", "stainless", "beginner-friendly", "western-handle", "gyuto"]
   },
   {
     "id": 19,
@@ -451,7 +433,6 @@
     "priceMax": 400,
     "canVisit": false,
     "workshopExperience": false,
-    "rating": 4,
     "description": "German-Japanese collaboration made in Seki. Combines Japanese blade geometry with German production standards. Popular gift choice with wide international availability.",
     "url": "https://www.miyabi-knives.com/",
     "tags": ["seki", "german-japanese", "sg2", "damascus", "gift", "gyuto", "widely-available"]
@@ -475,10 +456,9 @@
     "priceMax": 400,
     "canVisit": false,
     "workshopExperience": false,
-    "rating": 4,
     "description": "Seki-based company founded 1908. Shun is a well-known Japanese knife label in the USA. A common choice for beginners entering the Japanese knife world.",
     "url": "https://www.kai-group.com/global/en/",
-    "tags": ["seki", "major-brand", "vg-10", "damascus", "beginner-friendly", "widely-available", "usa-popular"]
+    "tags": ["seki", "major-brand", "vg-10", "damascus", "beginner-friendly", "widely-available"]
   },
   {
     "id": 21,
@@ -499,10 +479,9 @@
     "priceMax": 300,
     "canVisit": false,
     "workshopExperience": false,
-    "rating": 4,
     "description": "Founded 1953 in Tsubame, Niigata. VG-10 DP series offers professional-level performance at entry prices.",
     "url": "https://tojiro.net/en/",
-    "tags": ["tsubame-sanjo", "vg-10", "best-value", "beginner-friendly", "gyuto", "budget", "professional"],
+    "tags": ["tsubame-sanjo", "vg-10", "beginner-friendly", "gyuto", "budget", "professional"],
     "customPage": true
   },
   {
@@ -524,7 +503,6 @@
     "priceMax": 400,
     "canVisit": false,
     "workshopExperience": false,
-    "rating": 4,
     "description": "Made in Tsubame, Niigata by Kataoka & Co. (established 1968). Named after Japan's traditional sword steel. Produces 3-layer San Mai construction knives with good food-release properties.",
     "url": "https://tamahagane.jp/en/",
     "tags": ["tsubame-sanjo", "san-mai", "stainless", "gyuto", "3-layer", "mid-range"]
@@ -548,7 +526,6 @@
     "priceMax": 500,
     "canVisit": false,
     "workshopExperience": false,
-    "rating": 4,
     "description": "A Hirosaki (Aomori) forge with roughly 350 years of sword-making heritage; the present company was established in 1949. Known for distinctive twisted Damascus (Anmon) patterns and Aogami Super performance.",
     "url": "https://nigaraknives.com/",
     "tags": ["aomori", "hirosaki", "350-year-heritage", "aogami-super", "damascus", "anmon-pattern", "gyuto"]
@@ -572,10 +549,9 @@
     "priceMax": 350,
     "canVisit": false,
     "workshopExperience": false,
-    "rating": 4,
     "description": "Hokiyama Hamono, founded 1919 in Kami City (Tosa-Yamada), Kochi. Known for the Sakon and Hamokyu series, with thin grinds and reactive carbon steel options.",
     "url": "https://www.hokiyama.com/",
-    "tags": ["tosa", "kochi", "aogami", "ginsan", "gyuto", "thin-grind", "value"]
+    "tags": ["tosa", "kochi", "aogami", "ginsan", "gyuto", "thin-grind"]
   },
   {
     "id": 25,
@@ -596,7 +572,6 @@
     "priceMax": 400,
     "canVisit": false,
     "workshopExperience": false,
-    "rating": 4,
     "description": "A brand founded in 2019 and based in Amagasaki, Hyogo. Rather than forging in-house, it collaborates with makers across several Japanese knife regions. Produces knives with wa-handles at fair prices.",
     "url": "https://cutleryandmore.com/collections/hatsukokoro",
     "tags": ["multi-region", "hyogo", "aogami-super", "wa-handle", "gyuto", "modern", "collector"]
@@ -620,7 +595,6 @@
     "priceMax": 300,
     "canVisit": false,
     "workshopExperience": false,
-    "rating": 4,
     "description": "A house brand exclusive to U.S. retailer Chef Knives To Go, produced in Tosa (some VG-10 models in Sakai). Specializes in Ginsan (Silver #3) stainless blades — a stainless option for lower maintenance without sacrificing sharpness.",
     "url": "https://www.chefknivestogo.com/habl2kn.html",
     "tags": ["tosa", "ginsan", "silver-3", "stainless", "professional", "low-maintenance"]
@@ -644,7 +618,6 @@
     "priceMax": 200,
     "canVisit": false,
     "workshopExperience": false,
-    "rating": 3,
     "description": "A house brand started in 2015 by Shibata Knives (Takayuki Shibata, based in Fukuyama, Hiroshima), with blades made in Sakai, Tosa, Seki and elsewhere. Often recommended as an entry point to Japanese carbon steel knives. Functional, sharp, and unpretentious.",
     "url": "https://tokushuknife.com/collections/tsunehisa-1",
     "tags": ["multi-region", "budget", "aogami", "beginner-friendly", "entry-level", "carbon-steel"]
@@ -669,7 +642,6 @@
     "priceMax": 150,
     "canVisit": false,
     "workshopExperience": false,
-    "rating": 3,
     "description": "Chikamasa Co., Ltd., based in Sakai, Osaka. Known for garden and craft knives as well as kitchen knives. Fluorine-coated blades for food release. Entry price point for utility-focused users.",
     "url": "https://chikamasa.co.jp/",
     "tags": ["sakai", "osaka", "stainless", "utility", "garden", "budget", "fluorine-coating"]
@@ -693,8 +665,7 @@
     "priceMax": 350,
     "canVisit": false,
     "workshopExperience": false,
-    "rating": 5,
-    "description": "Founded 1935. A Japanese pro-kitchen brand. The Misono UX10 is a well-known Western-handle Japanese knife. Used by sushi restaurants.",
+    "description": "Founded 1935. A Japanese pro-kitchen brand. The Misono UX10 is a well-known Western-handle Japanese knife.",
     "url": "https://misonoknife.com/",
     "tags": ["seki", "western-handle", "swedish-steel", "professional", "sushi-restaurant", "classic"]
   },
@@ -717,7 +688,6 @@
     "priceMax": 450,
     "canVisit": true,
     "workshopExperience": false,
-    "rating": 4,
     "description": "Echizen brand since 1952. Known for exotic steel choices (HAP40, SRS-15) and Damascus patterns. The HAP40 series is known for high hardness.",
     "url": "https://www.ryusen-japan.com/",
     "tags": ["echizen", "hap40", "damascus", "high-performance-steel", "gyuto", "collector"]
@@ -753,8 +723,7 @@
     "priceMax": 800,
     "canVisit": true,
     "workshopExperience": false,
-    "rating": 5,
-    "description": "Tokyo maker founded in 1866, known for white-steel yanagiba and deba used by sushi chefs. A separate company from Tsukiji Masamoto.",
+    "description": "Tokyo maker founded in 1866, known for white-steel yanagiba and deba. A separate company from Tsukiji Masamoto.",
     "url": "https://www.masamoto-sohonten.co.jp/en/products/",
     "tags": [
       "tokyo",

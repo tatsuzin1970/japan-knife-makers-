@@ -15,13 +15,6 @@ def slugify(name):
     name = re.sub(r'-+', '-', name).strip('-')
     return name
 
-# ── 星評価HTML ──
-def stars_html(rating):
-    return ''.join(
-        f'<span class="star">&#9733;</span>' if i < rating else '<span class="star empty">&#9733;</span>'
-        for i in range(5)
-    )
-
 # ── 価格帯ラベル ──
 PRICE_LABEL = {
     'budget':  'Budget (under $100)',
@@ -32,14 +25,14 @@ PRICE_LABEL = {
 
 # ── 産地説明 ──
 REGION_DESC = {
-    'Sakai':   'Sakai (Osaka Prefecture) has been Japan\'s knife capital for over 600 years. Blades here are produced through a strict division of labor among specialist smiths, sharpeners, and handle-makers — resulting in unrivaled single-bevel precision. The city is home to some of Japan\'s most celebrated knife artisans, and Sakai knives are prized by professional chefs around the world for their thin geometry and superior edge quality.',
-    'Echizen': 'Echizen (Fukui Prefecture) is home to Takefu Knife Village, a cooperative of master smiths who preserve traditional forging while embracing modern steels. Known for innovative Damascus patterns and laser-thin grinds, Echizen has produced some of Japan\'s most internationally recognized bladesmiths. The region\'s smiths are celebrated for combining centuries-old forging techniques with cutting-edge steel alloys.',
-    'Seki':    'Seki (Gifu Prefecture) is Japan\'s largest knife-producing city and one of the world\'s three great blade centers alongside Solingen, Germany and Sheffield, England. Seki excels in high-volume precision and stainless steel technology, making it the home of many of Japan\'s most accessible and widely distributed knife brands. The city has been producing blades since the 13th century.',
-    'Tosa':    'Tosa (Kochi Prefecture) follows the tradition of "jiyuu-tanzo" — free-form forging that adapts to each order. Tosa smiths are celebrated for functional, no-nonsense blades with excellent reactive carbon steel. The region\'s knives are known for outstanding value and performance, making Tosa one of the most popular origins for enthusiasts seeking quality Japanese carbon steel at accessible prices.',
+    'Sakai':   'Sakai (Osaka Prefecture) has been Japan\'s knife capital for over 600 years. Blades here are produced through a strict division of labor among specialist smiths, sharpeners, and handle-makers. Sakai knives are known for their thin geometry.',
+    'Echizen': 'Echizen (Fukui Prefecture) is home to Takefu Knife Village, a cooperative of smiths who preserve traditional forging while embracing modern steels. It is known for Damascus patterns and thin grinds. The region\'s smiths combine centuries-old forging techniques with modern steel alloys.',
+    'Seki':    'Seki (Gifu Prefecture) is Japan\'s largest knife-producing city, counted alongside Solingen (Germany) and Sheffield (England) as a historic blade-making centre. Seki specializes in high-volume production and stainless steel technology, and is home to many widely distributed knife brands. The city has been producing blades since the 13th century.',
+    'Tosa':    'Tosa (Kochi Prefecture) follows the tradition of "jiyuu-tanzo" — free-form forging that adapts to each order. Tosa smiths are known for functional, no-nonsense blades in reactive carbon steel. The region\'s knives are known for value, making Tosa a popular origin for enthusiasts seeking Japanese carbon steel at accessible prices.',
     'Sanjo':   'Sanjo (Niigata Prefecture) produces the Echigo Sanjo Uchi Hamono, a designated Traditional Craft. The region is known for durable, handmade tools and houses some of Japan\'s best value-oriented knife brands. Sanjo\'s blade-making tradition extends back centuries, and the region continues to innovate with modern materials while honoring its craft heritage.',
     'Miki':    'Miki (Hyogo Prefecture) has a 500-year history of blade-making known as Banshu Hamono. The region produces kitchen knives, garden tools, and craft blades with a focus on everyday practicality. Miki knives are valued for their durability and honest craftsmanship, representing a different but equally important strand of Japan\'s rich blade-making heritage.',
     'Niigata': 'Niigata Prefecture\'s blade-making tradition spans centuries, from samurai sword production to modern kitchen knives. Home to several innovative makers blending heritage techniques with contemporary steels, Niigata represents one of Japan\'s most exciting regional knife-making scenes. The prefecture\'s long winters and artisan culture have fostered generations of skilled metalworkers.',
-    'Tsubame-Sanjo': 'Tsubame-Sanjo (Niigata Prefecture) is one of Japan\'s great metalworking districts, spanning the neighbouring cities of Tsubame and Sanjo. Sanjo is known for its Echigo Sanjo Uchi Hamono (a designated Traditional Craft) while Tsubame is famed for metal fabrication and finishing. Together the area produces durable, well-finished tools and some of Japan\'s best value-oriented kitchen knife brands, combining centuries-old craft with modern materials.',
+    'Tsubame-Sanjo': 'Tsubame-Sanjo (Niigata Prefecture) is one of Japan\'s major metalworking districts, spanning the neighbouring cities of Tsubame and Sanjo. Sanjo is known for its Echigo Sanjo Uchi Hamono (a designated Traditional Craft) while Tsubame is famed for metal fabrication and finishing. Together the area produces durable, well-finished tools and value-oriented kitchen knife brands, combining centuries-old craft with modern materials.',
     'Hirosaki': 'Hirosaki (Aomori Prefecture), in the Tsugaru region of northern Japan, carries a long tradition of sword- and tool-making. The area\'s smiths adapted their metallurgical heritage to kitchen knives in the modern era, and today Hirosaki is best known internationally for distinctive Damascus work. The region represents a northern strand of Japan\'s blade-making culture, distinct from the better-known western centres.',
     'Multi-region': 'Some of the best-known names in Japanese knives are brands or houses rather than a single forge in one place. Instead of forging in-house, they commission and finish blades made by specialist smiths across several of Japan\'s knife-making regions — Sakai, Tosa, Seki, Echizen and beyond. This model lets a brand offer a wide, consistent range, though the actual forging location varies from one model to the next.',
 }
@@ -78,9 +71,9 @@ KNIFE_TYPE_DESC = {
 
 # ── 鍛冶師経歴 ──
 BIOGRAPHY = {
-    "Yu Kurosaki": "Yu Kurosaki trained at Takefu Knife Village in Echizen under Hiroshi Kato before establishing his own forge, Kurosaki Hamono, becoming independent in 2014. In 2019 he was certified a Traditional Craftsman (Dento Kogeishi), a government title awarded to artisans who preserve Japan's cultural heritage. <a href=\"https://www.knivesandstones.com.au/pages/craftsman/yu-kurosaki\" target=\"_blank\" rel=\"noopener\">[source]</a> Kurosaki is known for his distinctive hammered (tsuchime) finishes and hand-engraved ornate blade patterns — including the FUJIN (Wind God) and SENKO (Flash) designs. His knives feature unusually tall blade heights, ultra-thin grinds, and hard steels. Limited-run series often sell out within hours of release.\n\nHis primary steel is Aogami Super, a blue carbon steel containing tungsten and molybdenum. Kurosaki also works in R2/SG2, a powder metallurgy stainless steel with good corrosion resistance, and ZDP-189. Each steel choice represents a different balance of edge performance and maintenance requirements.\n\nThe forge's signature series are FUJIN, SENKO, and SHIZUKU. FUJIN knives are named for the Shinto wind god, with tsuchime textures and tall blade heights. The SENKO (Flash) series has finely hand-engraved patterns and ultra-thin edge geometry. Both Wa and Western handle options are available.",
+    "Yu Kurosaki": "Yu Kurosaki trained at Takefu Knife Village in Echizen under Hiroshi Kato before establishing his own forge, Kurosaki Hamono, becoming independent in 2014. In 2019 he was certified a Traditional Craftsman (Dento Kogeishi), a government title awarded to artisans who preserve Japan's cultural heritage. <a href=\"https://www.knivesandstones.com.au/pages/craftsman/yu-kurosaki\" target=\"_blank\" rel=\"noopener\">[source]</a> Kurosaki is known for his distinctive hammered (tsuchime) finishes and hand-engraved ornate blade patterns — including the FUJIN (Wind God) and SENKO (Flash) designs. His knives feature unusually tall blade heights, ultra-thin grinds, and hard steels.\n\nHis primary steel is Aogami Super, a blue carbon steel containing tungsten and molybdenum. Kurosaki also works in R2/SG2, a powder metallurgy stainless steel with good corrosion resistance, and ZDP-189. Each steel choice represents a different balance of edge performance and maintenance requirements.\n\nThe forge's signature series are FUJIN, SENKO, and SHIZUKU. FUJIN knives are named for the Shinto wind god, with tsuchime textures and tall blade heights. The SENKO (Flash) series has finely hand-engraved patterns and ultra-thin edge geometry. Both Wa and Western handle options are available.",
     "Yoshimi Kato": "Yoshimi Kato is the son of Hiroshi Kato, one of Takefu Knife Village's founding masters. Having grown up in the forge, Yoshimi took over Kato Hamono in 2017, continuing his father's multi-layer Damascus forging methods while developing his own aesthetic. His knives are known for thin grinds, clean heat treatment, and Damascus patterns in Aogami Super and SG2.\n\nHis work spans two primary steel directions. The Aogami Super Damascus line is multi-layer carbon steel with a reactive surface that develops a working patina over time. The R2/SG2 Nashiji series uses a pear-skin surface texture over powder stainless steel, delivering near-carbon cutting performance with stainless convenience.\n\nSignature series include the Super Blue Damascus Gyuto and the Nashiji SG2 line, known for its subdued elegance and easy maintenance. Handles are typically Wa-style in quality hardwoods. Yoshimi Kato knives are handmade by a second-generation smith in the Echizen knife-making village, yet remain accessible enough that serious enthusiasts can realistically acquire one.",
-    "Hideo Kitaoka": "Hideo Kitaoka is a traditional blacksmith and a founding member of Takefu Knife Village, specializing in single-bevel knives — the Yanagiba, Deba, and Usuba that define professional Japanese cooking. Kitaoka works exclusively in traditional white and blue steel (Shirogami and Aogami), hand-finishing every blade in his Echizen workshop. At his forge every stage of production is done by hand.\n\nHis Shirogami #1 blades represent the purest high-carbon steel in Japanese knife-making — minimally alloyed and capable of taking a very fine edge. His Aogami #1 work adds chromium and tungsten for improved wear resistance, making it the preferred steel for heavy-duty fish work in Deba applications.\n\nThe signature Yanagiba in Shirogami #1 has a geometry, balance, and edge-holding ability refined over years of iteration. The Deba in Aogami #1 is used by chefs who break down whole fish daily. Each knife is individually inspected and finished by Kitaoka himself.",
+    "Hideo Kitaoka": "Hideo Kitaoka is a traditional blacksmith and a founding member of Takefu Knife Village, specializing in single-bevel knives — the Yanagiba, Deba, and Usuba that define professional Japanese cooking. Kitaoka works exclusively in traditional white and blue steel (Shirogami and Aogami), hand-finishing every blade in his Echizen workshop. At his forge every stage of production is done by hand.\n\nHis Shirogami #1 blades represent the purest high-carbon steel in Japanese knife-making — minimally alloyed and capable of taking a very fine edge. His Aogami #1 work adds chromium and tungsten for improved wear resistance, making it the preferred steel for heavy-duty fish work in Deba applications.\n\nThe signature Yanagiba in Shirogami #1 has a geometry, balance, and edge-holding ability refined over years of iteration. Each knife is individually inspected and finished by Kitaoka himself.",
     "Takeshi Saji": "Takeshi Saji is the third-generation smith of Saji Hamono, a forge founded in 1916, and was an early member of Takefu Knife Village. (The village's cooperative workshop opened in 1993; its predecessor study group dates to 1973.) He pioneered the use of rainbow Damascus — applying controlled heat to create natural color gradients in layered steel patterns.\n\nHis primary steel work centers on R2/SG2 powder stainless steel. The rainbow Damascus construction involves forge-welding multiple layers of steel then applying controlled heat oxidation to the surface, creating color gradients — golds, blues, purples — that are unique to each blade. VG-10 serves as the core for his more accessible Black Damascus series.\n\nSignature series include the R2 Rainbow Damascus Gyuto and the VG-10 Black Damascus Santoku. The Rainbow Damascus Nakiri combines Saji's surface treatment with the clean-cutting geometry of a dedicated vegetable knife. Both Wa and Western handle options are available, crafted from natural hardwoods and stabilized materials.",
     "Katsushige Anryu": "Katsushige Anryu's workshop dates to 1873, and he was an early member of Takefu Knife Village. He has since retired, with his nephew Takumi Ikeda continuing the forge. He is known for his signature copper-clad Damascus construction, in which a reactive copper layer is forge-welded into the cladding, creating a warm earth-toned texture. Anryu's knives are forged in traditional carbon steel (Aogami #2 and Shirogami) at accessible prices for handmade Echizen work.\n\nThe copper-clad construction is Anryu's most distinctive technical contribution. By incorporating copper into the forge-welded cladding, the exterior develops a warm, slightly oxidized appearance that changes with use — no two knives age identically. The Aogami #2 core is the most widely used blue paper steel in Japanese knife-making, offering good sharpness with good toughness and relative ease of sharpening. Shirogami #2 versions are also available for those wanting the classic Japanese white steel experience.\n\nThe Copper Clad Damascus Gyuto delivers Takefu Village craftsmanship at an accessible price, and matching Nakiri and Santoku are also made. Handles are traditional Wa-style in magnolia or ho wood.",
     "Takamura Hamono": "Takamura Hamono is a family workshop in Echizen, founded in 1945 by Isamu Takamura (born 1910) and now led by the third generation, Koichi Takamura (art name Terukazu). <a href=\"https://www.knivesandstones.com.au/pages/maker/takamura-hamono-seisakujo\" target=\"_blank\" rel=\"noopener\">[source]</a> The forge is best known for its R2/SG2 Migaki series — a knife combining a very thin grind with SG2 powder steel. Takamura also works in a proprietary steel called HSPS. Takamura knives remain relatively accessible in price.\n\nThe R2/SG2 Migaki Gyuto is the workshop's best-known knife. SG2 is a powder metallurgy stainless steel with good edge retention and corrosion resistance — suited to professional kitchens where both performance and convenience are required. The Migaki (mirror-polished) finish shows the geometry: the grind is very thin. HSPS is Takamura's proprietary high-speed powder steel.\n\nThe workshop also produces knives in VG-10, offering the same thin Takamura geometry at more accessible prices — an introduction for chefs new to Japanese knives. Both Wa and Western handles are available, and the forge is located in Echizen.",
@@ -88,14 +81,14 @@ BIOGRAPHY = {
     "Shungo Ogata": "Shungo Ogata's knives are known for clean geometry, fit and finish, and a polished aesthetic. Sources describe him differently — some retailers present him as a sharpener and finisher, others as a bladesmith who trained for seven years under Shiro Kamo in Echizen. <a href=\"https://www.chefknivestogo.com/shungoknives.html\" target=\"_blank\" rel=\"noopener\">[source]</a> He works primarily in R2/SG2 and Aogami Super.\n\nThe mirror polish (Migaki) finish lets the geometry be seen clearly, and Ogata's grinds are even and refined. The Aogami Super Tsuchime line offers a hammered surface texture that provides food-release benefits alongside the edge performance of carbon steel.\n\nThe SG2 Mirror Polish Gyuto is Ogata's signature knife. The Aogami Super Bunka has a distinctive reverse-tanto tip and hammered finish. Petty knives in R2/SG2 complete the range, offering Ogata's geometry in a compact size for detail work. Handles are Wa-style in quality hardwoods.",
     "Makoto Kurosaki": "Makoto Kurosaki is the older brother of Yu Kurosaki and works primarily as a sharpener and finisher at Yoshimi Kato's Echizen workshop — he should not be confused with his brother's Kurosaki Hamono forge. Knives carrying his name are offered at accessible prices across Aogami Super, SG2, and VG-10. His Gyuto knives have clean geometry, thin grinds, and attractive handle pairings.\n\nWorking alongside his younger brother Yu Kurosaki in Echizen, Makoto has developed a distinct voice. His SG2 knives are priced more accessibly than comparable Echizen output. The Aogami Super Bunka combines Aogami Super's edge performance with the Bunka's distinctive tip geometry.\n\nWa handles in Japanese hardwoods are standard, occasionally paired with octagonal ho wood for a traditional aesthetic.",
     "Sakai Takayuki": "Sakai Takayuki was established in 1932 and works with Sakai craftsmen, including Itsuo Doi and sharpeners from the Yamatsuka family. The brand produces a wide range — from entry-level everyday knives to professional single-bevel tools. Their Ginga series uses Swedish steel.\n\nThe Ginga series is made from Swedish Sandvik stainless steel, combining thinness, hardness, and edge retention with low-maintenance stainless convenience. The 45-Layer Damascus VG-10 series offers a layered Damascus appearance over a VG-10 core. The Itsuo Doi collaboration produces limited single-bevel Yanagiba and Deba knives combining Doi's heat treatment with Sakai Takayuki's distribution reach.\n\nSakai Takayuki maintains the traditional Sakai division of labor — separate specialists for forging, sharpening, and handle fitting. The brand offers authentic Sakai production, wide availability, and pricing that spans every budget tier.",
-    "Itsuo Doi": "Itsuo Doi is the son of Keijiro Doi. Itsuo carries on his father's tradition of forging at unusually low temperatures — a technique producing a tighter grain structure in the steel. His Yanagiba and Deba knives in Aogami #2 are used by professional sushi and kaiseki chefs. Doi's blades are produced in very limited quantities, and acquiring one often requires patience.\n\nThe low-temperature forging technique inherited from Keijiro Doi is the defining characteristic of their work. By forging below conventional temperatures, the steel's grain structure remains tighter and more uniform. Aogami #2 is the primary steel, containing chromium and tungsten for improved wear resistance. Shirogami #1 is also used for Yanagiba work.\n\nThe Yanagiba's single-bevel geometry, hand-ground to exacting specifications, cuts sashimi with a pull stroke that minimizes cell disruption. The Deba, used for breaking down whole fish, has a heavier profile.",
-    "Yasuhiro Hirakawa (Sasuke)": "Yasuhiro Hirakawa is the fifth-generation head of the Sasuke forge, a Sakai workshop founded in 1867. He produces both knives and scissors, a combination once common in traditional Sakai that has nearly vanished due to specialization. Hirakawa's blades are individually forged and finished using techniques passed down through generations. He makes Yanagiba and Deba knives in Aogami #1 and Shirogami, as well as scissor-and-knife combinations.\n\nThe Aogami #1 steel used in Hirakawa's Yanagiba knives is a high-carbon steel requiring precise temperature control, with chromium and tungsten additions for wear resistance — suited to single-bevel knives for professional sushi preparation. Shirogami options offer a slightly softer alternative with a different sharpening character.\n\nThe Yanagiba reflects generations of family knowledge, used by professional sushi chefs as a primary tool for slicing sashimi. The scissor-and-knife combination pieces are available from a maker who maintains both traditions.",
+    "Itsuo Doi": "Itsuo Doi is the son of Keijiro Doi. Itsuo carries on his father's tradition of forging at unusually low temperatures — a technique producing a tighter grain structure in the steel.\n\nThe low-temperature forging technique inherited from Keijiro Doi is the defining characteristic of their work. By forging below conventional temperatures, the steel's grain structure remains tighter and more uniform. Aogami #2 is the primary steel, containing chromium and tungsten for improved wear resistance. Shirogami #1 is also used for Yanagiba work.\n\nThe Yanagiba's single-bevel geometry, hand-ground to exacting specifications, cuts sashimi with a pull stroke that minimizes cell disruption. The Deba, used for breaking down whole fish, has a heavier profile.",
+    "Yasuhiro Hirakawa (Sasuke)": "Yasuhiro Hirakawa is the fifth-generation head of the Sasuke forge, a Sakai workshop founded in 1867. He produces both knives and scissors, a combination once common in traditional Sakai that has nearly vanished due to specialization. Hirakawa's blades are individually forged and finished using techniques passed down through generations. He makes Yanagiba and Deba knives in Aogami #1 and Shirogami, as well as scissor-and-knife combinations.\n\nThe Aogami #1 steel used in Hirakawa's Yanagiba knives is a high-carbon steel requiring precise temperature control, with chromium and tungsten additions for wear resistance — suited to single-bevel knives for professional sushi preparation. Shirogami options offer a slightly softer alternative with a different sharpening character.\n\nThe Yanagiba reflects generations of family knowledge. The scissor-and-knife combination pieces are available from a maker who maintains both traditions.",
     "Satoshi Nakagawa": "Satoshi Nakagawa trained under Kenichi Shiraki before establishing Nakagawa Hamono in Sakai, where he makes traditional single-bevel knives. His Yanagiba and Deba blades in Aogami #2 and Shirogami #2 are known for heat treatment consistency and fit and finish.\n\nAogami #2 is his primary steel — the most widely used blue paper steel in Japanese knife-making, offering sharpness, edge retention, and ease of sharpening. Shirogami #2 provides a slightly softer alternative that sharpens with ease, for chefs who sharpen daily. Both steels develop a working patina over time.\n\nThe Yanagiba is known for its heat treatment consistency. The Kiritsuke, a single-bevel all-purpose knife traditionally reserved for head chefs, shows Nakagawa's work across different geometries. The Deba in Shirogami #2 is an accessible entry point to Sakai single-bevel craftsmanship.",
     "Sakai Kikumori": "Sakai Kikumori is a Sakai brand, made by Kawamura Hamono Co. (founded 1926, according to retailer information), producing both traditional Japanese and Western-style knives. Working within Sakai's traditional division of labor — collaborating with specialist smiths, sharpeners, and handle-makers — Kikumori offers a Nihonko carbon steel series and a range of Gyuto. It sits in a middle ground: serious enough for professionals, accessible enough for dedicated home cooks.\n\nThe Nihonko (Japanese steel) carbon series uses traditional high-carbon steel processed by Sakai's specialist craftsmen — forged, shaped, and sharpened by separate artisans. The Aogami #1 Yanagiba is the brand's premium single-bevel offering. The NK Stainless Gyuto provides low-maintenance performance within the same framework.\n\nThe traditional Sakai division of labor that Kikumori maintains keeps each step with a dedicated specialist: the forging specialist on steel, the sharpener on edge geometry, the handle craftsman on fit and finish.",
-    "Konosuke": "Konosuke is a boutique Sakai brand, launched in 2006 by Kaneshige Hamono (founded 1932). The brand is known for very thin grinds combined with proprietary stainless steel formulations (HD2 and GS+) that achieve near-carbon-steel sharpness with less maintenance. The Fujiyama series is a premium line using traditional Sakai white steel construction. Long waiting lists for popular models are common.\n\nHD2 is Konosuke's proprietary semi-stainless steel, achieving carbon-level sharpness with better rust resistance than pure carbon steel — between traditional carbon steel and fully stainless alloys. GS+ offers similar characteristics with refined properties. The Fujiyama series is built on traditional Sakai white steel (Shirogami) construction.\n\nProduction quantities remain deliberately limited — Konosuke hand-finishes and inspects at every stage. Acquiring specific models, especially in Fujiyama white steel, often requires patience.",
+    "Konosuke": "Konosuke is a boutique Sakai brand, launched in 2006 by Kaneshige Hamono (founded 1932). The brand is known for very thin grinds combined with proprietary stainless steel formulations (HD2 and GS+) that achieve near-carbon-steel sharpness with less maintenance. The Fujiyama series is a premium line using traditional Sakai white steel construction.\n\nHD2 is Konosuke's proprietary semi-stainless steel, achieving carbon-level sharpness with better rust resistance than pure carbon steel — between traditional carbon steel and fully stainless alloys. GS+ offers similar characteristics with refined properties. The Fujiyama series is built on traditional Sakai white steel (Shirogami) construction.\n\nKonosuke hand-finishes and inspects at every stage.",
     "Jikko (Sakai Jikko)": "Jikko Cutlery was established in 1901 and offers an accessible, authentic Sakai experience for international visitors and buyers. The brand makes genuine Sakai knives at entry to mid-range prices. Jikko's Sakai shop offers knife-sharpening experiences and forge visits — a rarity among Sakai producers — and the brand has an English-friendly website.\n\nThe Honkasumi Yanagiba in Aogami #2 is Jikko's classic professional offering — a Sakai single-bevel sashimi knife produced through the traditional division of labor, at a price accessible to developing professionals and serious home cooks. The VG-10 Gyuto and Santoku series bring Sakai production to double-bevel Western-influenced shapes, with VG-10's cobalt-enhanced hardness providing edge retention and corrosion resistance.\n\nJikko's workshop-visit and sharpening-experience programs have introduced many international visitors to Sakai knife-making — something most Sakai producers do not offer. Combined with English product descriptions, this makes Jikko a good entry point for anyone wanting to connect with Sakai's tradition.",
     "Ichimonji Mitsuhide": "Ichimonji Mitsuhide is a retailer and producer of Sakai knives, run by Ichimonji Kitchenware Co. (founded 1953) and based in Osaka City, with a comprehensive English-language knife website. Working with multiple Sakai smiths, the brand offers a range from professional single-bevel knives to Western-influenced stainless options. Their Mizu Yaki (water-quench) line uses traditional quenching techniques. Ichimonji's physical store on Osaka's Sennichimae Doguyasuji ('kitchen tool street') is visitable and staffed with knowledgeable staff.\n\nThe Mizu Yaki (water-quench) technique is the specialty of Ichimonji's premium line. Traditional water quenching — submerging a heated blade rapidly in water rather than oil — creates a harder, more brittle steel structure requiring skill to control. Applied to Aogami steel, the result is a Yanagiba or Deba with distinctive edge qualities. Water-quenched knives are produced in smaller quantities.\n\nThe Honyaki (full-hardened) Kiritsuke is Ichimonji's most technically demanding product: a single-steel, single-bevel knife hardened throughout its body rather than using a softer cladding. Honyaki is a demanding type in Japanese knife-making — demanding to produce and to maintain — with an edge quality that only carbon-steel monosteel can achieve.",
-    "MAC Knife": "MAC Knife's knives are manufactured in Seki, while the company itself is headquartered in Osaka (its founding is given as 1964 or 1965 depending on the source). It is a widely sold Japanese knife brand in North America, used in professional kitchens and culinary schools. The brand's blades are thin and lightweight. The Pro series and Chef's series are used in restaurant kitchens and taught in culinary programs in the United States. MAC's Western-style handles suit chefs transitioning from European blades.\n\nMAC's proprietary steel blend is a high-carbon, high-molybdenum stainless alloy, harder than typical German kitchen knives while staying within a range where maintenance is straightforward. The thin blade geometry is closer to Japanese standards than European. The Pro Series MSK-65 (8.5-inch Gyuto) is widely used by culinary students and restaurant professionals seeking Japanese-style performance with a Western handle.\n\nThe Chef's series provides an entry tier at lower price points, while the Superior Series adds bread knives and utility blades. MAC knives are produced to consistent specifications, which matters in high-volume professional kitchens.",
+    "MAC Knife": "MAC Knife's knives are manufactured in Seki, while the company itself is headquartered in Osaka (its founding is given as 1964 or 1965 depending on the source). It is a widely sold Japanese knife brand in North America, used in professional kitchens and culinary schools. The brand's blades are thin and lightweight. The Pro series and Chef's series are used in restaurant kitchens and taught in culinary programs in the United States. MAC's Western-style handles suit chefs transitioning from European blades.\n\nMAC's proprietary steel blend is a high-carbon, high-molybdenum stainless alloy, harder than typical German kitchen knives while staying within a range where maintenance is straightforward. The thin blade geometry is closer to Japanese standards than European. The Pro Series MSK-65 (8.5-inch Gyuto) offers Japanese-style performance with a Western handle.\n\nThe Chef's series provides an entry tier at lower price points, while the Superior Series adds bread knives and utility blades. MAC knives are produced to consistent specifications, which matters in high-volume professional kitchens.",
     "Miyabi (by Zwilling)": "Miyabi was launched in 2004 through a collaboration between Zwilling J.A. Henckels and Japan's Seki knife-making tradition. Made in Seki using Japanese blade-making techniques — including ice-hardening and hand-honing — combined with German quality control standards, the result combines Japanese thinness and hardness with the consistency of German manufacturing. The 5000MCD Birchwood and Kaizen II series in SG2/R2 have been popular among home cooks seeking premium Japanese performance with a Western aesthetic.\n\nThe Friodur ice-hardening process is applied to Miyabi's SG2 and R2 cores. SG2 powder stainless steel offers edge retention and corrosion resistance for restaurant and home kitchen use. The 100-layer Damascus cladding on the 5000MCD provides contrast between the performance core and a tougher exterior. VG-10 cores in the Kaizen II line deliver performance at a more accessible price.\n\nThe 5000MCD Birchwood series — SG2 core, 100-layer Damascus, and a birchwood handle — is a well-known Miyabi knife within the Zwilling distribution network. Miyabi is available in department stores and kitchen specialty shops worldwide. For home cooks upgrading from European knives without changing handle ergonomics, Miyabi is a familiar option.",
     "Kai Group (Shun / Kershaw)": "Kai Corporation was founded in 1908 in Seki and is a large, internationally known knife manufacturer. The Shun brand is a widely recognized Japanese knife label in the United States, stocked in major department stores and cooking supply chains. Shun Classic and Shun Premier offer an entry to Japanese knife ownership for Western consumers, combining Damascus aesthetics with VG-10 and VG-MAX cores. The Shun Kaji and limited special editions use SG2 steel and more traditional construction.\n\nVG-MAX, Kai's proprietary steel developed from VG-10, forms the core of most Shun knives. It adds tungsten and cobalt over VG-10, with a finer grain structure that allows a sharp initial edge. The 68-layer Damascus cladding provides aesthetic appeal and reduces friction during cutting. For the Kaji series, SG2 powder metallurgy stainless steel is used.\n\nShun Classic — the brand's bestselling knife — has introduced many North American home cooks to Japanese knife ownership. Its Western handle shape combined with Japanese blade geometry and VG-MAX steel bridges the two traditions. Kai/Shun is available through major retailers internationally.",
     "Tojiro": "Tojiro (Fujitora) was established in 1953 in Tsubame, Niigata, and is a widely recommended knife brand for beginners and professionals. The DP Cobalt series — VG-10 core, clad in softer stainless, Western handle — offers cutting performance at accessible prices.\n\nThe DP Cobalt series uses VG-10 as its core — a Japanese stainless steel containing cobalt for additional hardness. The softer stainless cladding protects the core during heavy use while keeping the knife easy to maintain. Triple-rivet Western handles provide familiar ergonomics for chefs transitioning from European knives. The F-808 8.2-inch Gyuto is a frequently cited beginner Japanese knife.\n\nThe Senkou series adds a hammered tsuchime finish, improved handle materials, and refined geometry, while the traditional Shirogami Gyuto introduces carbon steel at accessible prices. For professional kitchens equipping entire teams, Tojiro offers Japanese manufacturing and VG-10 performance at prices that allow purchasing tools across an entire brigade.",
@@ -106,146 +99,146 @@ BIOGRAPHY = {
     "Harukaze": "Harukaze is a house brand exclusive to U.S. retailer Chef Knives To Go, with blades produced in Tosa (and some VG-10 models in Sakai). It specializes in Ginsan (Silver Steel #3) — a semi-stainless steel that approaches carbon steel sharpness while being more rust-resistant, which is practical in commercial kitchens. Harukaze knives have thin grinds, clean Wa handles, and an unfussy aesthetic.\n\nGinsan (Gingami #3, also called Silver Paper #3) is the steel that defines Harukaze. It contains enough chromium for better corrosion resistance than pure carbon steels like Aogami or Shirogami, while its carbon content allows sharpening to carbon-steel sharpness levels. Ginsan occupies a middle ground — not as reactive as pure carbon, not as maintenance-free as fully stainless. Harukaze's Ginsan is forged in the Tosa free-form tradition.\n\nThe Ginsan Gyuto is the core product, suited to daily use. The Aogami #2 alternative is for those wanting full carbon-steel reactivity, while the Ginsan Petty covers detail work.",
     "Tsunehisa": "Tsunehisa is a budget-friendly house brand started in 2015 by Shibata Knives (Takayuki Shibata, based in Fukuyama, Hiroshima), with blades made in Sakai, Tosa, Seki and elsewhere. It is often recommended as an entry point for those wanting to try Japanese carbon steel without a large financial commitment. Tsunehisa knives in Aogami #2 are typically under $100. They lack the refined finish of higher-tier makers, but are sharp, functional, and authentic.\n\nAogami #2 (Blue Steel #2) is the primary steel for Tsunehisa's most popular series, with the sharpening ease that makes blue steel forgiving for beginners. The Migaki (mirror-polished) finish option gives the budget Gyuto a clean, polished look. The Tsuchime (hammered) Santoku adds surface texture and food-release benefits.\n\nThe Ginsan option brings semi-stainless performance to the budget tier. Tsunehisa is often suggested, alongside Tojiro DP, as a starting point for trying Japanese carbon steel.",
     "Chikamasa": "Chikamasa Co., Ltd. (Kabushiki-gaisha Chikamasa) is based in Sakai, Osaka Prefecture. The brand specializes in garden and craft knives alongside kitchen knives, and is particularly known for its fluorine-coated blades — a practical coating that reduces friction during cutting and improves food release. Chikamasa's kitchen knives represent the accessible end of the price spectrum, with a commitment to functional, honest blade-making that makes them a reliable choice for utility-focused users.\n\nThe fluorine (PTFE) coating applied to Chikamasa's blade line provides a measurable practical benefit: reduced friction during cutting means less effort required for repetitive tasks, and improved food release means less sticking and dragging. While the coating is not indefinite — it will wear with use and sharpening — it adds meaningful value for everyday kitchen and garden use. The underlying steel is stainless, providing low-maintenance convenience appropriate for the brand's utility-focused positioning.\n\nChikamasa's kitchen knife range sits at entry-level pricing, making it accessible to buyers not yet ready to invest in premium Japanese blades. The brand's real strength is in its garden knife and utility blade categories, where the fluorine coating's friction-reducing properties are particularly valuable for repetitive agricultural cutting tasks. For buyers who need honest, functional knives at accessible prices, Chikamasa represents a dependable choice.",
-    "Misono": "Misono was founded in 1935 in Seki and is an established Western-handle Japanese knife brand for professional kitchens. The Misono UX10 — a Gyuto in Swedish Sandvik stainless steel with a slim Western handle — is widely used for Japanese-style professional knives in Western kitchen environments. Misono knives have been used by Japanese sushi restaurants in America and Europe for many years.\n\nThe UX10 series uses Swedish Sandvik steel — a high-carbon stainless produced in Sweden for cutting-tool applications. It achieves better edge retention than typical German kitchen knives while remaining in a range where daily touch-up on a honing rod is effective. The slim Western handle — narrower and lighter than European equivalents — accommodates both Western and pinch grips.\n\nThe 440 Series is an accessible entry point in quality stainless at a lower price, while the Dragon Series adds blade engraving. Both Western and Japanese (Wa) handle options have been introduced across different series. Misono has a long presence in professional kitchens worldwide.",
+    "Misono": "Misono was founded in 1935 in Seki and is an established Western-handle Japanese knife brand for professional kitchens. The Misono UX10 — a Gyuto in Swedish Sandvik stainless steel with a slim Western handle — is widely used for Japanese-style professional knives in Western kitchen environments.\n\nThe UX10 series uses Swedish Sandvik steel — a high-carbon stainless produced in Sweden for cutting-tool applications. It achieves better edge retention than typical German kitchen knives while remaining in a range where daily touch-up on a honing rod is effective. The slim Western handle — narrower and lighter than European equivalents — accommodates both Western and pinch grips.\n\nThe 440 Series is an accessible entry point in quality stainless at a lower price, while the Dragon Series adds blade engraving. Both Western and Japanese (Wa) handle options have been introduced across different series. Misono has a long presence in professional kitchens worldwide.",
     "Ryusen": "Ryusen Hamono has produced knives in Echizen since 1952 and is known for bold steel choices and Damascus aesthetics. The flagship HAP40 Blazen series uses a high-speed tool steel with long edge retention, for demanding professional use. The Bonten Unryu (Cloud Dragon) Damascus series is a visually distinctive knife line. Ryusen experiments with exotic steels and bold aesthetics.\n\nHAP40 is Ryusen's best-known steel. Originally an industrial high-speed tool steel, it produces edge retention exceeding conventional kitchen knife steels. The tradeoff is increased brittleness: HAP40 knives reward careful cutting technique and proper board use, and chefs who adapt find the edge-holding ability long-lasting. The SRS-15 powder stainless steel offers extreme hardness with better corrosion resistance.\n\nThe Bonten Unryu 'Cloud Dragon' Damascus series is Ryusen's visual signature — a flowing, cloud-like Damascus pattern created through control of layering and etching, making each blade's surface unique.",
 }
 
 # ── 代表シリーズ ──
 SIGNATURE_KNIVES = {
     "Yu Kurosaki": [
-        {"name": "FUJIN Series (Gyuto)", "desc": "Kurosaki's signature hammered-pattern series with wind-god engraving. Aogami Super or ZDP-189 core with explosive tsuchime texture and extraordinary edge retention."},
-        {"name": "SENKO Series", "desc": "Flash-themed line with finely hand-engraved blade designs. Renowned for ultra-thin edge geometry and excellent food release properties."},
-        {"name": "SHIZUKU Series", "desc": "Droplet-pattern collection showcasing Kurosaki's refined hand-engraving alongside powder steel cores in R2/SG2."},
+        {"name": "FUJIN Series (Gyuto)", "desc": "Hammered-pattern series with wind-god engraving. Aogami Super or ZDP-189 core with tsuchime texture."},
+        {"name": "SENKO Series", "desc": "Flash-themed line with finely hand-engraved blade designs and ultra-thin edge geometry."},
+        {"name": "SHIZUKU Series", "desc": "Droplet-pattern collection with hand-engraving and powder steel cores in R2/SG2."},
     ],
     "Yoshimi Kato": [
-        {"name": "Super Blue Damascus Gyuto", "desc": "Multi-layer Damascus in Aogami Super. Continues Hiroshi Kato's signature layered forging tradition with a laser-thin grind that defines Echizen craftsmanship."},
-        {"name": "R2 Nashiji Series", "desc": "Pear-skin (nashiji) surface finish over SG2 core — beautiful, functional, and low-maintenance. A favorite among professional chefs."},
-        {"name": "Aogami Super Tsuchime", "desc": "Hammered carbon steel with stunning visual texture, excellent food release, and the reactive carbon edge performance collectors prize."},
+        {"name": "Super Blue Damascus Gyuto", "desc": "Multi-layer Damascus in Aogami Super, continuing Hiroshi Kato's layered forging with a thin grind."},
+        {"name": "R2 Nashiji Series", "desc": "Pear-skin (nashiji) surface finish over SG2 core — functional and low-maintenance."},
+        {"name": "Aogami Super Tsuchime", "desc": "Hammered carbon steel with visual texture, food release, and reactive carbon edge performance."},
     ],
     "Hideo Kitaoka": [
-        {"name": "Wa Yanagiba (Shirogami #1)", "desc": "Single-bevel sashimi knife considered a benchmark by professional sushi chefs. Every detail hand-finished to traditional Sakai standards."},
-        {"name": "Wa Deba (Aogami #1)", "desc": "Heavy fish-butchering knife used by top Japanese chefs for breaking down whole fish with precision and power."},
-        {"name": "Kiritsuke Yanagiba", "desc": "Hybrid single-bevel knife — traditionally the mark of the head chef — forged to Kitaoka's exacting standards in premium blue steel."},
+        {"name": "Wa Yanagiba (Shirogami #1)", "desc": "Single-bevel sashimi knife, hand-finished to traditional Sakai standards."},
+        {"name": "Wa Deba (Aogami #1)", "desc": "Heavy fish-butchering knife for breaking down whole fish."},
+        {"name": "Kiritsuke Yanagiba", "desc": "Hybrid single-bevel knife — traditionally the mark of the head chef — in blue steel."},
     ],
     "Takeshi Saji": [
-        {"name": "R2 Rainbow Damascus Gyuto", "desc": "Saji's most celebrated work: SG2 core with rainbow-heat-treated layered Damascus cladding. Each blade is uniquely colored by natural heat oxidation."},
-        {"name": "VG-10 Black Damascus Santoku", "desc": "Multi-layer VG-10 Damascus with dramatic black finish — striking visual aesthetics at an accessible mid-range price."},
-        {"name": "Rainbow Damascus Nakiri", "desc": "Vegetable cleaver with Saji's full rainbow Damascus surface — visually extraordinary and excellent for clean cuts."},
+        {"name": "R2 Rainbow Damascus Gyuto", "desc": "SG2 core with rainbow-heat-treated layered Damascus cladding. Each blade is colored by natural heat oxidation."},
+        {"name": "VG-10 Black Damascus Santoku", "desc": "Multi-layer VG-10 Damascus with black finish at a mid-range price."},
+        {"name": "Rainbow Damascus Nakiri", "desc": "Vegetable cleaver with Saji's rainbow Damascus surface, for clean cuts."},
     ],
     "Katsushige Anryu": [
-        {"name": "Copper Clad Damascus Gyuto", "desc": "Signature construction with copper incorporated into the forge-welded cladding, producing a warm, unique visual texture unmatched among Echizen makers."},
-        {"name": "Aogami #2 Tsuchime Santoku", "desc": "Hammered blue steel Santoku at an accessible price — frequently cited as one of the best-value handmade Japanese knives available."},
-        {"name": "Copper Clad Nakiri", "desc": "Vegetable knife in Anryu's distinctive copper-clad style — excellent performance for dedicated vegetable prep with beautiful aesthetics."},
+        {"name": "Copper Clad Damascus Gyuto", "desc": "Construction with copper incorporated into the forge-welded cladding, producing a warm visual texture."},
+        {"name": "Aogami #2 Tsuchime Santoku", "desc": "Hammered blue steel Santoku at an accessible price."},
+        {"name": "Copper Clad Nakiri", "desc": "Vegetable knife in Anryu's copper-clad style for vegetable prep."},
     ],
     "Takamura Hamono": [
-        {"name": "R2 Migaki Gyuto", "desc": "Mirror-polished SG2 Gyuto with ultra-thin grind hardened to 64 HRC. Consistently rated one of the finest cutting-performance knives at its price point."},
-        {"name": "HSPS Gyuto", "desc": "Proprietary high-speed powder steel offering extreme hardness and edge retention. A performance benchmark for professional chef applications."},
-        {"name": "VG-10 Migaki Gyuto", "desc": "Entry-level Takamura in VG-10 — the same ultra-thin grind philosophy at a more accessible price, ideal for chefs new to Japanese knives."},
+        {"name": "R2 Migaki Gyuto", "desc": "Mirror-polished SG2 Gyuto with an ultra-thin grind."},
+        {"name": "HSPS Gyuto", "desc": "Proprietary high-speed powder steel with high hardness and edge retention."},
+        {"name": "VG-10 Migaki Gyuto", "desc": "Takamura in VG-10 — the same ultra-thin grind at a more accessible price, for chefs new to Japanese knives."},
     ],
     "Nao Yamamoto": [
-        {"name": "Iron Clad Aogami Super Gyuto", "desc": "Carbon steel core clad in reactive iron — develops a beautiful protective patina over time while maintaining superb edge quality and a reactive cutting feel."},
-        {"name": "Shirogami #1 Gyuto", "desc": "Pure white steel Gyuto with Yamamoto's signature clean geometry, octagonal handle, and the exceptional sharpness of premium white steel."},
-        {"name": "Iron Clad Nakiri", "desc": "Vegetable cleaver in Yamamoto's iron-clad construction — a beautiful everyday cooking companion that improves with use and care."},
+        {"name": "Iron Clad Aogami Super Gyuto", "desc": "Carbon steel core clad in reactive iron — develops a protective patina over time, with a reactive cutting feel."},
+        {"name": "Shirogami #1 Gyuto", "desc": "White steel Gyuto with Yamamoto's clean geometry and octagonal handle."},
+        {"name": "Iron Clad Nakiri", "desc": "Vegetable cleaver in Yamamoto's iron-clad construction; improves with use and care."},
     ],
     "Shungo Ogata": [
-        {"name": "SG2 Mirror Polish Gyuto", "desc": "Powder steel with mirror finish — clean, refined aesthetics combined with excellent SG2 cutting performance at a competitive price."},
-        {"name": "Aogami Super Tsuchime Bunka", "desc": "Hammered carbon steel Bunka with distinctive reverse-tanto tip. A collector favorite for its visual appeal and outstanding edge performance."},
-        {"name": "R2 Petty", "desc": "Compact utility knife in SG2 — precise, sharp, and refined for detail work in professional and home kitchens."},
+        {"name": "SG2 Mirror Polish Gyuto", "desc": "Powder steel with mirror finish and SG2 cutting performance at a competitive price."},
+        {"name": "Aogami Super Tsuchime Bunka", "desc": "Hammered carbon steel Bunka with a distinctive reverse-tanto tip."},
+        {"name": "R2 Petty", "desc": "Compact utility knife in SG2 for detail work in professional and home kitchens."},
     ],
     "Makoto Kurosaki": [
-        {"name": "SG2 Gyuto", "desc": "Clean, well-executed SG2 Gyuto with excellent fit and finish. A popular entry point into the Kurosaki family's work at an accessible price."},
-        {"name": "Aogami Super Bunka", "desc": "Carbon steel Bunka with striking aesthetic and outstanding cutting performance — the knife that first caught international attention."},
-        {"name": "VG-10 Damascus Sujihiki", "desc": "Slicing knife with beautiful Damascus patterning — ideal for carving and slicing proteins with precision."},
+        {"name": "SG2 Gyuto", "desc": "SG2 Gyuto with clean fit and finish, at an accessible price."},
+        {"name": "Aogami Super Bunka", "desc": "Carbon steel Bunka."},
+        {"name": "VG-10 Damascus Sujihiki", "desc": "Slicing knife with Damascus patterning, for carving and slicing proteins."},
     ],
     "Sakai Takayuki": [
-        {"name": "Ginga Series (Swedish Steel Gyuto)", "desc": "Professional workhorse in Swedish stainless. Used in top restaurants across Japan. Exceptional edge retention and a reliable first choice for working chefs."},
-        {"name": "45-Layer Damascus Gyuto", "desc": "Multi-layer Damascus construction over VG-10 core — stunning visual aesthetics with genuine Sakai performance heritage."},
-        {"name": "Itsuo Doi Aogami #2 Yanagiba", "desc": "Single-bevel sashimi knife forged by master Itsuo Doi for the Sakai Takayuki brand — restaurant-grade quality at a more accessible price."},
+        {"name": "Ginga Series (Swedish Steel Gyuto)", "desc": "Gyuto in Swedish stainless steel."},
+        {"name": "45-Layer Damascus Gyuto", "desc": "Multi-layer Damascus construction over a VG-10 core."},
+        {"name": "Itsuo Doi Aogami #2 Yanagiba", "desc": "Single-bevel sashimi knife forged by Itsuo Doi for the Sakai Takayuki brand."},
     ],
     "Itsuo Doi": [
-        {"name": "Aogami #2 Yanagiba", "desc": "Doi's signature single-bevel sashimi knife, forged at low temperatures for superior steel structure. Used by Japan's top sushi chefs as their primary cutting tool."},
-        {"name": "Aogami #2 Deba", "desc": "Heavy fish knife forged to the same low-temperature standard. An essential professional tool for breaking down whole fish with precision."},
-        {"name": "Shirogami #1 Gyuto", "desc": "Double-bevel chef's knife in pure white steel — an exceptional carbon steel cutting tool representing the pinnacle of Sakai double-bevel craft."},
+        {"name": "Aogami #2 Yanagiba", "desc": "Doi's single-bevel sashimi knife, forged at low temperatures."},
+        {"name": "Aogami #2 Deba", "desc": "Heavy fish knife forged to the same low-temperature standard, for breaking down whole fish."},
+        {"name": "Shirogami #1 Gyuto", "desc": "Double-bevel chef's knife in white steel."},
     ],
     "Yasuhiro Hirakawa (Sasuke)": [
-        {"name": "Aogami #1 Yanagiba", "desc": "Fifth-generation craftsmanship applied to the classic single-bevel sashimi knife. Museum-level quality with generations of family forging knowledge in every blade."},
-        {"name": "Aogami #2 Deba", "desc": "Traditional fish knife forged to Hirakawa's meticulous heritage standards — a collector's piece that functions as a working professional tool."},
-        {"name": "Scissor-Knife Combination", "desc": "An extraordinary collector piece — one of the last craftsmen in Japan producing both scissors and knives in the traditional Sakai manner simultaneously."},
+        {"name": "Aogami #1 Yanagiba", "desc": "Fifth-generation single-bevel sashimi knife with generations of family forging knowledge."},
+        {"name": "Aogami #2 Deba", "desc": "Traditional fish knife forged to Hirakawa's heritage standards; a collector's piece that also works as a professional tool."},
+        {"name": "Scissor-Knife Combination", "desc": "A collector piece — Hirakawa produces both scissors and knives in the traditional Sakai manner."},
     ],
     "Satoshi Nakagawa": [
-        {"name": "Aogami #2 Yanagiba", "desc": "Nakagawa's flagship single-bevel sashimi knife — praised for exceptional heat treatment consistency and clean geometry by professional sushi chefs."},
-        {"name": "Shirogami #2 Deba", "desc": "White steel fish knife with Nakagawa's characteristic clean geometry and fine polish — a reliable professional tool with exceptional edge quality."},
-        {"name": "Aogami #2 Kiritsuke", "desc": "All-purpose single-bevel knife in traditional Sakai style — traditionally the mark of the head chef, now a prized collector's piece."},
+        {"name": "Aogami #2 Yanagiba", "desc": "Nakagawa's single-bevel sashimi knife, known for heat treatment consistency and clean geometry."},
+        {"name": "Shirogami #2 Deba", "desc": "White steel fish knife with Nakagawa's clean geometry and fine polish."},
+        {"name": "Aogami #2 Kiritsuke", "desc": "All-purpose single-bevel knife in traditional Sakai style — traditionally the mark of the head chef."},
     ],
     "Sakai Kikumori": [
-        {"name": "Nihonko Carbon Series", "desc": "Traditional carbon steel line offering authentic Sakai performance at accessible prices — an honest entry point into Sakai's knife-making heritage."},
-        {"name": "NK Stainless Gyuto", "desc": "Professional-grade stainless Gyuto in Sakai's double-bevel tradition — reliable, sharp, and crafted with the attention to detail Sakai is known for."},
-        {"name": "Aogami #1 Yanagiba", "desc": "High-end single-bevel sashimi knife using premium blue steel core — for professional chefs who demand the finest cutting edge in traditional Japanese cuisine."},
+        {"name": "Nihonko Carbon Series", "desc": "Traditional carbon steel line at accessible prices — an entry point into Sakai knife-making."},
+        {"name": "NK Stainless Gyuto", "desc": "Stainless Gyuto in Sakai's double-bevel tradition."},
+        {"name": "Aogami #1 Yanagiba", "desc": "Single-bevel sashimi knife using a blue steel core."},
     ],
     "Konosuke": [
-        {"name": "Fujiyama White #2 Gyuto", "desc": "Konosuke's premium line using traditional Sakai white steel construction. Ultra-thin grind and extraordinary sharpness — a benchmark in the enthusiast community."},
-        {"name": "HD2 Gyuto", "desc": "Proprietary stainless steel achieving near-carbon sharpness. A cult-favorite among knife enthusiasts worldwide, often on extended wait lists."},
-        {"name": "GS+ Petty", "desc": "Premium stainless compact utility knife — among the finest detail knives available at its price, pairing Konosuke's thin grind with a convenient size."},
+        {"name": "Fujiyama White #2 Gyuto", "desc": "Konosuke's premium line using traditional Sakai white steel construction, with an ultra-thin grind."},
+        {"name": "HD2 Gyuto", "desc": "Proprietary stainless steel with near-carbon sharpness."},
+        {"name": "GS+ Petty", "desc": "Stainless compact utility knife pairing Konosuke's thin grind with a convenient size."},
     ],
     "Jikko (Sakai Jikko)": [
-        {"name": "Honkasumi Aogami #2 Yanagiba", "desc": "Traditional Sakai-forged single-bevel sashimi knife — an authentic entry into professional Japanese knife use at a fair price."},
-        {"name": "VG-10 Gyuto Series", "desc": "Stainless double-bevel line offering authentic Sakai quality at mid-range prices — ideal for home cooks wanting to upgrade to Japanese knives."},
-        {"name": "Santoku (Aogami #2)", "desc": "Versatile carbon steel kitchen knife — an excellent everyday tool from a genuine Sakai producer with a long history."},
+        {"name": "Honkasumi Aogami #2 Yanagiba", "desc": "Traditional Sakai-forged single-bevel sashimi knife at a fair price."},
+        {"name": "VG-10 Gyuto Series", "desc": "Stainless double-bevel line at mid-range prices, for home cooks moving to Japanese knives."},
+        {"name": "Santoku (Aogami #2)", "desc": "Carbon steel kitchen knife from a Sakai producer with a long history."},
     ],
     "Ichimonji Mitsuhide": [
-        {"name": "Mizu Yaki Aogami Yanagiba", "desc": "Water-quenched single-bevel sashimi knife using traditional hardening technique for superior edge quality and steel structure."},
-        {"name": "Honyaki Kiritsuke", "desc": "Full-hardened (honyaki) single-bevel kiritsuke — an extremely rare and technically demanding construction for the most serious collectors."},
-        {"name": "Shirogami #1 Deba", "desc": "Traditional Sakai fish knife in premium white steel — for professional chefs demanding precision in fish breakdown and butchery."},
+        {"name": "Mizu Yaki Aogami Yanagiba", "desc": "Water-quenched single-bevel sashimi knife using a traditional hardening technique."},
+        {"name": "Honyaki Kiritsuke", "desc": "Full-hardened (honyaki) single-bevel kiritsuke — a technically demanding construction."},
+        {"name": "Shirogami #1 Deba", "desc": "Traditional Sakai fish knife in white steel for fish breakdown and butchery."},
     ],
     "MAC Knife": [
-        {"name": "Pro Series MSK-65 Gyuto (8.5\")", "desc": "MAC's most popular professional knife — thin, light, and used in culinary schools and restaurant kitchens worldwide. The quintessential Japanese knife for Western chefs."},
-        {"name": "Chef's Series HB-85 Bread Knife", "desc": "Valued by professionals for reliable serration and excellent edge retention. Widely used alongside the Pro Gyuto in professional kitchen environments."},
-        {"name": "Superior Series Santoku", "desc": "Entry-level MAC line — outstanding value with the same thin Japanese blade geometry at lower prices, ideal for home cooks."},
+        {"name": "Pro Series MSK-65 Gyuto (8.5\")", "desc": "MAC's Pro-series Gyuto — thin and light, with a Western handle."},
+        {"name": "Chef's Series HB-85 Bread Knife", "desc": "Bread knife with reliable serration and good edge retention."},
+        {"name": "Superior Series Santoku", "desc": "Entry-level MAC line with the same thin Japanese blade geometry at lower prices."},
     ],
     "Miyabi (by Zwilling)": [
-        {"name": "5000MCD Birchwood (SG2)", "desc": "Miyabi's flagship: SG2 core, 100-layer Damascus, birchwood handle. Ice-hardened to 63 HRC. Visually stunning and high-performing."},
-        {"name": "Kaizen II (VG-10 Damascus)", "desc": "65-layer Damascus over VG-10 core — an excellent balance of visual appeal and cutting performance at a competitive price."},
-        {"name": "6000MCT Artisan (SG2)", "desc": "Hand-honed SG2 with traditional Micarta handle. Combines Japanese technique with accessible Seki manufacturing for premium home kitchen use."},
+        {"name": "5000MCD Birchwood (SG2)", "desc": "SG2 core, 100-layer Damascus, birchwood handle; ice-hardened."},
+        {"name": "Kaizen II (VG-10 Damascus)", "desc": "65-layer Damascus over a VG-10 core at a competitive price."},
+        {"name": "6000MCT Artisan (SG2)", "desc": "Hand-honed SG2 with a Micarta handle, made in Seki."},
     ],
     "Kai Group (Shun / Kershaw)": [
-        {"name": "Shun Classic Gyuto (VG-MAX)", "desc": "The entry point to premium Shun. VG-MAX core, 68-layer Damascus, PakkaWood handle. America's best-selling Japanese-style kitchen knife."},
-        {"name": "Shun Premier Nakiri (VG-MAX)", "desc": "Hammered tsuchime finish with VG-MAX core and walnut-finished PakkaWood handle. Elegant aesthetics for dedicated vegetable work."},
-        {"name": "Shun Kaji Gyuto (SG2)", "desc": "Premium Shun line in SG2 powder steel — the highest-performance option in the Kai lineup for serious cooks and collectors."},
+        {"name": "Shun Classic Gyuto (VG-MAX)", "desc": "VG-MAX core, 68-layer Damascus, PakkaWood handle."},
+        {"name": "Shun Premier Nakiri (VG-MAX)", "desc": "Hammered tsuchime finish with VG-MAX core and walnut-finished PakkaWood handle, for vegetable work."},
+        {"name": "Shun Kaji Gyuto (SG2)", "desc": "Shun line in SG2 powder steel."},
     ],
     "Tojiro": [
-        {"name": "DP Cobalt Gyuto F-808 (8.2\")", "desc": "The most recommended beginner Japanese knife in the world. VG-10 core, triple-rivet Western handle, professional performance at an unbeatable price."},
-        {"name": "Senkou Hammered Gyuto", "desc": "Premium Tojiro line with hammered tsuchime finish and improved handle materials — a significant upgrade at a still-reasonable mid-range price."},
-        {"name": "Shirogami Gyuto (Traditional Series)", "desc": "Authentic white steel carbon option from Tojiro — traditional performance at an accessible price, introducing carbon steel to new enthusiasts."},
+        {"name": "DP Cobalt Gyuto F-808 (8.2\")", "desc": "VG-10 core, triple-rivet Western handle, at an accessible price."},
+        {"name": "Senkou Hammered Gyuto", "desc": "Tojiro line with hammered tsuchime finish and improved handle materials, at a mid-range price."},
+        {"name": "Shirogami Gyuto (Traditional Series)", "desc": "White steel carbon option from Tojiro at an accessible price."},
     ],
     "Tamahagane": [
-        {"name": "Tsubame San Mai Gyuto", "desc": "Tsubame series flagship: high-carbon steel core clad in stainless for the best of both materials — sharpness of carbon, ease of stainless."},
-        {"name": "Tsubame Hammered Santoku", "desc": "Three-layer San Mai construction with distinctive hammered surface texture — beautiful and functional for everyday cooking."},
-        {"name": "San Mai Sujihiki", "desc": "Slicing knife in Tamahagane's signature San Mai construction — excellent for carving roasts and slicing proteins with precision."},
+        {"name": "Tsubame San Mai Gyuto", "desc": "Tsubame-series San Mai: high-carbon steel core clad in stainless, combining carbon sharpness with stainless ease."},
+        {"name": "Tsubame Hammered Santoku", "desc": "Three-layer San Mai construction with a hammered surface texture."},
+        {"name": "San Mai Sujihiki", "desc": "Slicing knife in Tamahagane's San Mai construction, for carving and slicing."},
     ],
     "Nigara Hamono": [
-        {"name": "Anmon Twisted Damascus Gyuto", "desc": "Signature twisted Damascus pattern created by twisting steel layers during forging. Visually extraordinary — a direct link to the forge's centuries-old sword-making heritage."},
-        {"name": "Aogami Super Tsuchime Bunka", "desc": "Carbon steel Bunka with hammered finish — functional and visually striking, showcasing Nigara's centuries of metallurgical knowledge."},
+        {"name": "Anmon Twisted Damascus Gyuto", "desc": "Twisted Damascus pattern created by twisting steel layers during forging — a link to the forge's sword-making heritage."},
+        {"name": "Aogami Super Tsuchime Bunka", "desc": "Carbon steel Bunka with a hammered finish."},
         {"name": "SG2 Damascus Kiritsuke", "desc": "Powder steel head chef's knife with layered Damascus aesthetic from a forge rooted in Hirosaki's sword-making tradition."},
     ],
     "Hokiyama": [
-        {"name": "Sakon Aogami #2 Gyuto", "desc": "Hokiyama's flagship carbon steel line — thin grinds and excellent edge quality at Tosa value pricing. Consistently praised for performance-to-price ratio."},
-        {"name": "Hamokyu Ginsan Gyuto", "desc": "Semi-stainless Ginsan option delivering near-carbon performance with significantly reduced maintenance — ideal for busy professional kitchens."},
-        {"name": "Sakon Nakiri", "desc": "Vegetable cleaver in Hokiyama's Tosa carbon steel tradition — clean cuts and honest performance for dedicated vegetable prep."},
+        {"name": "Sakon Aogami #2 Gyuto", "desc": "Hokiyama's carbon steel line — thin grinds at Tosa pricing."},
+        {"name": "Hamokyu Ginsan Gyuto", "desc": "Semi-stainless Ginsan option with near-carbon performance and reduced maintenance."},
+        {"name": "Sakon Nakiri", "desc": "Vegetable cleaver in Hokiyama's Tosa carbon steel, for vegetable prep."},
     ],
     "Hatsukokoro": [
-        {"name": "Komorebi Aogami Super Gyuto", "desc": "'Dappled Light' series — Hatsukokoro's signature line combining superb Aogami Super heat treatment with refined aesthetics and clean Wa handle pairing."},
-        {"name": "Shirogami #1 Tsuchime Nakiri", "desc": "Pure white steel vegetable knife with hammered finish — exceptional edge quality and visual appeal for dedicated vegetable work."},
-        {"name": "Stainless-Clad Santoku", "desc": "Carbon steel core with stainless cladding — high performance with added rust resistance for everyday use without sacrifice of cutting quality."},
+        {"name": "Komorebi Aogami Super Gyuto", "desc": "'Dappled Light' series — Hatsukokoro's line in Aogami Super with a Wa handle."},
+        {"name": "Shirogami #1 Tsuchime Nakiri", "desc": "White steel vegetable knife with a hammered finish."},
+        {"name": "Stainless-Clad Santoku", "desc": "Carbon steel core with stainless cladding for added rust resistance."},
     ],
     "Harukaze": [
-        {"name": "Ginsan Gyuto", "desc": "Harukaze's core product: semi-stainless Silver #3 Gyuto with thin Tosa grind and practical Wa handle. The professional's low-maintenance everyday knife."},
-        {"name": "Aogami #2 Gyuto", "desc": "Blue steel alternative for those wanting reactive carbon steel performance from Harukaze's thin Tosa geometry."},
-        {"name": "Ginsan Petty", "desc": "Compact utility knife in Silver #3 — a practical, low-maintenance detail knife for precision work in professional and home kitchens."},
+        {"name": "Ginsan Gyuto", "desc": "Harukaze's core product: semi-stainless Silver #3 Gyuto with a thin Tosa grind and Wa handle."},
+        {"name": "Aogami #2 Gyuto", "desc": "Blue steel alternative in Harukaze's thin Tosa geometry."},
+        {"name": "Ginsan Petty", "desc": "Compact utility knife in Silver #3 for detail work."},
     ],
     "Tsunehisa": [
-        {"name": "Aogami #2 Migaki Gyuto", "desc": "Mirror-finish carbon steel Gyuto — Tsunehisa's most recommended model for first-time Japanese knife buyers wanting authentic carbon steel at entry prices."},
-        {"name": "Aogami #2 Tsuchime Santoku", "desc": "Hammered finish Santoku at budget price — authentic carbon steel performance with visual texture at an unbeatable price point."},
-        {"name": "Ginsan Gyuto", "desc": "Semi-stainless option for buyers wanting Tsunehisa quality and Tosa forging with less maintenance than pure carbon steel."},
+        {"name": "Aogami #2 Migaki Gyuto", "desc": "Mirror-finish carbon steel Gyuto for first-time Japanese knife buyers at entry prices."},
+        {"name": "Aogami #2 Tsuchime Santoku", "desc": "Hammered finish carbon steel Santoku at a budget price."},
+        {"name": "Ginsan Gyuto", "desc": "Semi-stainless option with Tosa forging and less maintenance than pure carbon steel."},
     ],
     "Chikamasa": [
         {"name": "B-500SF Fluorine Gyuto", "desc": "Kitchen knife with fluorine coating for reduced friction and easy food release. An entry-level Japanese kitchen knife at an accessible price."},
@@ -253,14 +246,14 @@ SIGNATURE_KNIVES = {
         {"name": "Stainless Kitchen Series", "desc": "Everyday stainless kitchen knives — functional, durable, and honestly priced."},
     ],
     "Misono": [
-        {"name": "UX10 Gyuto (Swedish Sandvik Steel)", "desc": "The gold standard for Western-handle Japanese knives. Used by sushi chefs worldwide. Slim, precise, extremely durable — a lifelong knife for serious professionals."},
-        {"name": "440 Series Gyuto", "desc": "Entry-level Misono in high-quality stainless steel — the same slim Japanese geometry and professional feel at a more accessible price."},
-        {"name": "Dragon Stainless Gyuto", "desc": "Premium Misono series with iconic dragon engraving on the blade. Swedish steel with beautiful blade road geometry and collector appeal."},
+        {"name": "UX10 Gyuto (Swedish Sandvik Steel)", "desc": "Western-handle Japanese knife in Swedish Sandvik steel. Slim and durable."},
+        {"name": "440 Series Gyuto", "desc": "Entry-level Misono in stainless steel — the same slim Japanese geometry at a more accessible price."},
+        {"name": "Dragon Stainless Gyuto", "desc": "Misono series with dragon engraving on the blade, in Swedish steel."},
     ],
     "Ryusen": [
-        {"name": "Blazen Series (HAP40 Steel)", "desc": "HAP40 high-speed tool steel at 67–68 HRC — extraordinary edge retention for the most demanding professional use. Among the hardest production kitchen knives available."},
-        {"name": "Bonten Unryu 'Cloud Dragon' Damascus", "desc": "'Cloud Dragon' Damascus pattern — among the most visually dramatic and recognized knife designs in the Japanese market for collectors."},
-        {"name": "SRS-15 Gyuto", "desc": "Exotic powder stainless steel offering extreme hardness and corrosion resistance — Ryusen's commitment to the frontier of steel technology in kitchen knives."},
+        {"name": "Blazen Series (HAP40 Steel)", "desc": "HAP40 high-speed tool steel with long edge retention, for demanding professional use."},
+        {"name": "Bonten Unryu 'Cloud Dragon' Damascus", "desc": "'Cloud Dragon' Damascus pattern."},
+        {"name": "SRS-15 Gyuto", "desc": "Powder stainless steel with high hardness and corrosion resistance."},
     ],
 }
 
@@ -451,7 +444,6 @@ def build_page(maker, all_makers, slug):
     tag_spans = ''.join(
         f'<span class="tag">{t.replace("-"," ")}</span>' for t in maker['tags']
     )
-    stars = stars_html(maker['rating'])
     price_label = PRICE_LABEL.get(maker['priceRange'], '')
     region_desc = REGION_DESC.get(maker['region'], '')
     founded_html = f'<div class="spec-item"><span class="spec-label">Founded</span><span class="spec-val">{maker["foundedYear"]}</span></div>' if maker.get('foundedYear') else ''
@@ -475,12 +467,10 @@ def build_page(maker, all_makers, slug):
     related_cards = ''
     for r in related:
         rslug = r.get('slug') or slugify(r['nameEn'])
-        rstars = stars_html(r['rating'])
         related_cards += f'''
         <a class="related-card" href="{rslug}.html">
           <div class="related-name">{r['nameEn']}</div>
           <div class="related-forge">{r['forge']}</div>
-          <div class="related-stars">{rstars}</div>
           <div class="related-price">${r['priceMin']}&#8211;${r['priceMax']}</div>
         </a>'''
 
@@ -565,9 +555,6 @@ def build_page(maker, all_makers, slug):
     .badge-region{{background:var(--gold-lt);color:#7A5C20}}
     .badge-type{{background:#1E3060;color:#8AAAE8}}
     .badge-est{{background:#2A1A1A;color:#D08080}}
-    .hero .stars{{margin-top:14px;display:flex;justify-content:center;gap:3px}}
-    .star{{color:var(--gold);font-size:1.1rem}}
-    .star.empty{{color:#3A4060}}
     .main{{max-width:860px;margin:0 auto;padding:32px 24px 64px}}
     .specs{{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:28px}}
     .spec-item{{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}}
@@ -608,7 +595,6 @@ def build_page(maker, all_makers, slug):
     .related-card:hover{{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.1);text-decoration:none}}
     .related-name{{font-weight:bold;font-size:.88rem;color:var(--navy);margin-bottom:2px}}
     .related-forge{{font-size:.75rem;color:var(--muted);font-family:'Helvetica Neue',Arial,sans-serif;margin-bottom:4px}}
-    .related-stars{{font-size:.75rem;color:var(--gold);margin-bottom:2px}}
     .related-price{{font-size:.75rem;color:var(--muted);font-family:'Helvetica Neue',Arial,sans-serif}}
     footer{{background:var(--navy);color:#8A90A8;text-align:center;padding:28px 24px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:.8rem}}
     footer strong{{color:#fff}}
@@ -638,7 +624,6 @@ def build_page(maker, all_makers, slug):
     <span class="badge badge-type">{maker_type}</span>
     {f'<span class="badge badge-est">Est. {maker["foundedYear"]}</span>' if maker.get('foundedYear') else ''}
   </div>
-  <div class="stars">{stars}</div>
 </div>
 
 <div class="main">
@@ -732,11 +717,9 @@ def _esc(s):
 
 def build_index_cards(makers):
     cards = []
-    for m in makers:
+    # 初期表示は地域順、次に名前順（JavaScriptなしでもこの並びで読める）
+    for m in sorted(makers, key=lambda x: (x['region'], x['nameEn'])):
         slug = m.get('slug') or slugify(m['nameEn'])
-        stars = ''.join(
-            f'<span class="star{"" if i < m["rating"] else " empty"}">★</span>'
-            for i in range(5))
         spec = ''.join(f'<span class="pill">{_esc(s)}</span>' for s in m['specialtyTypes'][:4])
         steel = ''.join(f'<span class="pill steel">{_esc(s)}</span>' for s in m['steelTypes'][:3])
         price_label = INDEX_PRICE_LABEL.get(m['priceRange'], '')
@@ -758,7 +741,6 @@ def build_index_cards(makers):
           <h2>{_esc(m['nameEn'])}</h2>
           <div class="name-ja">{_esc(m['nameJa'])} · {_esc(m['forge'])}</div>
         </div>
-        <div class="rating">{stars}</div>
       </div>
       <div>
         <span class="region-badge">{_esc(m['region'])} · {_esc(m['prefecture'])}</span>
