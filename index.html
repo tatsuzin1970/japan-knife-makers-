@@ -17,7 +17,7 @@
   <meta name="description" content="Explore 30+ Japanese knife blacksmiths and forges by region, steel type, knife type, and price. The most comprehensive English-language database of Japan's knife-making tradition." />
   <link rel="canonical" href="https://japan-knife-makers.com/" />
   <meta property="og:title" content="Japan Knife Makers Database" />
-  <meta property="og:description" content="Find Japanese knife makers by region, steel, and specialty. Sakai, Echizen, Seki, Tosa, Sanjo and more." />
+  <meta property="og:description" content="Find Japanese knife makers by region, steel, and specialty. Sakai, Echizen, Seki, Tosa, Tsubame-Sanjo and more." />
   <style>
     /* ── Reset & Base ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -363,7 +363,7 @@
   <p class="tagline">The most comprehensive English guide to Japanese knife blacksmiths, forges, and regional traditions — searchable by region, steel, and specialty.</p>
   <div class="stats">
     <span><strong id="stat-makers">31</strong>Makers & Brands</span>
-    <span><strong>7</strong>Regions</span>
+    <span><strong>8</strong>Regions</span>
     <span><strong>1,600+</strong>Years of Tradition</span>
   </div>
 </header>
@@ -377,9 +377,10 @@
     <button class="region-chip" data-region="Echizen">Echizen — Fukui</button>
     <button class="region-chip" data-region="Seki">Seki — Gifu</button>
     <button class="region-chip" data-region="Tosa">Tosa — Kochi</button>
-    <button class="region-chip" data-region="Sanjo">Sanjo — Niigata</button>
-    <button class="region-chip" data-region="Miki">Miki — Hyogo</button>
+    <button class="region-chip" data-region="Tsubame-Sanjo">Tsubame-Sanjo — Niigata</button>
+    <button class="region-chip" data-region="Hirosaki">Hirosaki — Aomori</button>
     <button class="region-chip" data-region="Tokyo">Tokyo</button>
+    <button class="region-chip" data-region="Multi-region">Multi-region</button>
   </div>
 </div>
 
@@ -399,9 +400,10 @@
           <option value="Echizen">Echizen</option>
           <option value="Seki">Seki</option>
           <option value="Tosa">Tosa</option>
-          <option value="Sanjo">Sanjo</option>
-          <option value="Miki">Miki</option>
+          <option value="Tsubame-Sanjo">Tsubame-Sanjo</option>
+          <option value="Hirosaki">Hirosaki</option>
           <option value="Tokyo">Tokyo</option>
+          <option value="Multi-region">Multi-region</option>
         </select>
       </div>
       <div class="filter-group">
@@ -592,7 +594,7 @@ function render(data) {
     const priceLabel = priceMap[m.priceRange] || '';
 
     const topTags = (m.tags || [])
-      .filter(t => !['sakai','echizen','seki','tosa','sanjo','miki','tokyo','gyuto','yanagiba','deba','santoku','nakiri'].includes(t))
+      .filter(t => !['sakai','echizen','seki','tosa','sanjo','tsubame-sanjo','hirosaki','aomori','osaka','hyogo','miki','tokyo','multi-region','gyuto','yanagiba','deba','santoku','nakiri'].includes(t))
       .slice(0,4)
       .map(t => `<span class="tag">${t.replace(/-/g,' ')}</span>`).join('');
 
